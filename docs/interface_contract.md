@@ -59,9 +59,14 @@ images/0002.jpg,1
 
 - [ ] `weights/cnn.pt`（或等价）— 训练好的干净模型权重
 - [ ] `model_wrapper.py` — 定义符合上述签名的 `predict_fn`
-- [ ] `data/test/` — 固定的测试集（猫狗图片）
+- [x] `data/test/` — 固定的测试集（**已收到**：54 张真实猫狗图片 + manifest.csv）
 - [ ] `splits.json` — 固定的 train/val/test 划分与随机种子
+        （**待确认**：这 54 张是否就是约定的 test 集？需 A 明确）
 - [ ] `clean_accuracy.txt` — 干净测试准确率
+
+> 更新 2026-11-25：只收到图片，权重 / predict_fn / 划分文件仍缺，
+> 因此真实攻击暂不可运行。图片编号 cat.4001–4028、dog.4001–4026，
+> 尺寸 105–500 px 不统一（加载时会被 resize 到配置尺寸）。
 
 ## 4. 常见坑
 
