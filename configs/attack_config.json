@@ -1,0 +1,32 @@
+{
+  "dataset": {
+    "mode": "demo",
+    "test_root": "data/test",
+    "image_size": [32, 32],
+    "limit": null,
+    "n_demo_per_class": 6,
+    "seed": 7
+  },
+  "model": {
+    "predict_fn": "src.demo_model:demo_predict_fn",
+    "is_demo": true
+  },
+  "attack": {
+    "max_queries": 1000,
+    "step_size": 0.2,
+    "bisection_steps": 8,
+    "ortho_step": 0.02,
+    "ortho_trials": 5,
+    "init_noise": 1.0,
+    "target_l2_normalized": 0.05,
+    "patience": 60,
+    "seed": 0
+  },
+  "output": {
+    "results_csv": "results/per_image_results.csv",
+    "summary_json": "results/summary.json",
+    "figures_dir": "report/figures",
+    "success_dir": "results/success_cases",
+    "max_success_cases": 6
+  }
+}
