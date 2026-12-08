@@ -49,9 +49,11 @@ def resolve(path: str | Path) -> Path:
 
 
 def summarize(results: list[dict], is_demo: bool) -> dict:
-    n = len(results)
-    succeeded = [r for r in results if r["success"]]
-    queries = [int(r["queries"]) for r in results]
+    evaluated = [r for r in results if r["evaluable"]]
+    skipped = [r for r in results if not r["evaluable"]]
+    n = len(evaluated)
+    succeeded = [r for r in evaluated if r["success"]]
+    queries = [int(r["queries"]) for r in evaluated]
     l2s = [float(r["l2_normalized"]) for r in succeeded]
     linfs = [float(r["linf"]) for r in succeeded]
 
@@ -74,9 +76,15 @@ def summarize(results: list[dict], is_demo: bool) -> dict:
             if is_demo
             else None
         ),
-        "num_images": n,
+        "num_images_total": len(results),
+        "num_images_evaluated": n,
+        "num_images_skipped": len(skipped),
+        "skipped_ids": [r["image_id"] for r in skipped],
+        "clean_accuracy_on_this_split": (
+            round(n / len(results), 4) if results else None
+        ),
         "num_success": len(succeeded),
-        "success_rate": round(len(succeeded) / n, 4) if n else None,
+        "attack_success_rate": round(len(succeeded) / n, 4) if n else None,
         "queries": stats([float(q) for q in queries]),
         "successful_queries": stats([float(r["queries"]) for r in succeeded]),
         "l2_normalized": stats(l2s),
@@ -117,15 +125,45 @@ def main() -> None:
     pairs: list[tuple[str, np.ndarray, np.ndarray]] = []
 
     print(f"mode={'DEMO' if is_demo else 'REAL'} | images={len(images)}")
+    # Standard adversarial-attack protocol: only attack samples the model
+    # classifies CORRECTLY when clean.  A sample the model already gets wrong
+    # has no clean decision to flip, so counting it would inflate/deflate the
+    # success rate.  We still record it (evaluable=0) for transparency.
+    all_batch = np.stack(images)
+    orig_preds = np.asarray(predict_fn(all_batch))
     for idx, (image, label, image_id) in enumerate(zip(images, labels, ids)):
-        result = attack.attack(image, int(label), image_id, seed_offset=idx)
+        orig_pred = int(orig_preds[idx])
+        evaluable = orig_pred == int(label)
+        if not evaluable:
+            # Model already misclassifies this clean image; skip attack.
+            from src.boundary_attack import AttackResult
+
+            result = AttackResult(
+                image_id=image_id,
+                true_label=int(label),
+                orig_pred=orig_pred,
+                evaluable=False,
+                adversarial_label=orig_pred,
+                success=False,
+                queries=0,
+                init_queries=0,
+                iterations=0,
+                elapsed_seconds=0.0,
+            )
+        else:
+            # Attack target = the model's clean prediction (== true label here).
+            result = attack.attack(image, orig_pred, image_id, seed_offset=idx)
+            result.orig_pred = orig_pred
+            result.evaluable = True
         row = result.as_row()
         results.append(row)
+        tag = "攻击" if evaluable else "跳过(模型本来就错)"
         print(
-            f"[{idx+1:02d}/{len(images)}] {image_id}: success={result.success} "
-            f"queries={result.queries} l2_norm={result.l2_normalized:.4f}"
+            f"[{idx+1:02d}/{len(images)}] {image_id}: {tag} "
+            f"orig_pred={orig_pred} true={label} "
+            f"{('success=' + str(result.success) + ' queries=' + str(result.queries) + ' l2_norm=' + format(result.l2_normalized, '.4f')) if evaluable else ''}"
         )
-        if result.success and result.best_adversarial is not None:
+        if evaluable and result.success and result.best_adversarial is not None:
             if len(pairs) < int(out_cfg["max_success_cases"]):
                 pairs.append((image_id, image, result.best_adversarial))
 
@@ -144,8 +182,9 @@ def main() -> None:
     )
 
     figures_dir = resolve(out_cfg["figures_dir"])
-    queries_bar_chart(results, figures_dir / "queries_per_image.svg")
-    distortion_scatter(results, figures_dir / "distortion_vs_queries.svg")
+    evaluated_rows = [r for r in results if r["evaluable"]]
+    queries_bar_chart(evaluated_rows, figures_dir / "queries_per_image.svg")
+    distortion_scatter(evaluated_rows, figures_dir / "distortion_vs_queries.svg")
 
     success_dir = resolve(out_cfg["success_dir"])
     if pairs:

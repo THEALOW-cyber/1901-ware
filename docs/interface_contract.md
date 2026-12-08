@@ -55,22 +55,23 @@ images/0002.jpg,1
 固定划分与随机种子由 A 保存（例如 `splits.json`），B 只读取 `test` 部分，
 保证 A / B / C 三人的实验用的是**同一批测试图片**。
 
-## 3. A 需要交付的文件清单（给 B 和 C 共用）
+## 3. A 的交付清单（给 B 和 C 共用）—— 已全部到位
 
-- [ ] `weights/cnn.pt`（或等价）— 训练好的干净模型权重
-- [ ] `model_wrapper.py` — 定义符合上述签名的 `predict_fn`
-- [ ] `data/test/` — 固定的测试集（**仍缺**；目录已建好但为空）
-- [ ] `splits.json` — 固定的 train/val/test 划分与随机种子
-- [ ] `clean_accuracy.txt` — 干净测试准确率
+- [x] `weights/best.pt` — 训练好的 ResNet-18 权重（43MB）
+- [x] `predict_fn` — B 按权重还原模型定义并封装（`model/model_wrapper.py`；
+      A 未交训练代码，故由 B 完成这部分）
+- [x] `data/test/` — 固定测试集 8 张（按 `splits/test.csv` 从训练集导出）
+- [x] `splits/` — train/val/test.csv + split_manifest.json（38/8/8，seed 42）
+- [x] 干净指标 — `runs/baseline/metrics.json`
 
-> 更新 2026-12-08：A 先后发来两批材料，但都**不是测试集或模型**：
-> 1. 54 张猫狗图片（编号 cat.4001–4028、dog.4001–4026，尺寸 105–500 px），
->    起初放在 `data/test/`；后根据 A 清洗清单确认路径前缀全是 `raw/train\`，
->    已移入 `data/train/`。
-> 2. 清洗元数据 6 个 CSV/TXT（见 `docs/data_provenance/`），其中 54 条 MD5 与
->    上述图片 54/54 匹配，报告显示猫 28 狗 26、无损坏无重复。
+> 交付时间线：A 先后发来三批材料。第一批 54 张图片（确认是训练集，
+> 存于 `data/train/`）；第二批清洗元数据（见 `docs/data_provenance/`）；
+> 第三批（2026-12-08）补齐权重、划分和测试集。B 据此还原模型定义、
+> 封装接口、导出测试集，真实攻击已跑通。
 >
-> 权重 / predict_fn / 测试集 / 划分文件**全部仍缺**，真实攻击不可运行。
+> ⚠ 需要 A 确认：干净指标中 test_acc=0.5（远低于 val 0.875），
+> 已独立复现属实，详见 `docs/NOTES_test_acc.md`。这影响 B 的可评估样本数
+> 和 C 的防御基线，三人需在结项前对齐处理方式。
 
 ## 4. 常见坑
 

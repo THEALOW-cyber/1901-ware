@@ -1,15 +1,15 @@
 {
   "dataset": {
-    "mode": "demo",
+    "mode": "real",
     "test_root": "data/test",
-    "image_size": [32, 32],
+    "image_size": [128, 128],
     "limit": null,
     "n_demo_per_class": 6,
     "seed": 7
   },
   "model": {
-    "predict_fn": "src.demo_model:demo_predict_fn",
-    "is_demo": true
+    "predict_fn": "model.model_wrapper:predict_fn",
+    "is_demo": false
   },
   "attack": {
     "max_queries": 1000,

@@ -49,6 +49,8 @@ class AttackResult:
     init_queries: int
     iterations: int
     elapsed_seconds: float
+    orig_pred: Optional[int] = None
+    evaluable: bool = True
     l2: float = 0.0
     l2_normalized: float = 0.0
     linf: float = 0.0
@@ -60,6 +62,8 @@ class AttackResult:
         return {
             "image_id": self.image_id,
             "true_label": self.true_label,
+            "orig_pred": self.orig_pred,
+            "evaluable": int(self.evaluable),
             "adversarial_label": self.adversarial_label,
             "success": int(self.success),
             "queries": self.queries,

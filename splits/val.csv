@@ -1,0 +1,9 @@
+path,label,width,height,md5,phash
+raw/train\狗\dog.4011.jpg,1,500,357,8a8ba515013b740cdb43a41cf30c8d2e,f053a2bad1dbc270
+raw/train\狗\dog.4014.jpg,1,173,232,716ecb060edfb2a5ab6288070ddc2cfc,ff87809598978c39
+raw/train\狗\dog.4018.jpg,1,499,375,2fd70b14162f6f00e5cc328801fca575,f4cb9b31c27c2c26
+raw/train\狗\dog.4020.jpg,1,384,344,ef932a2923d8f81d9979fa9c13909d16,adead2969db0b121
+raw/train\猫\cat.4005.jpg,0,360,359,30b5acacf3f533ded7b436eafd018ed1,be31934ece6548b4
+raw/train\猫\cat.4006.jpg,0,499,334,41b5c243fb385d0ae00867c3545f9124,cedad019f723960c
+raw/train\猫\cat.4007.jpg,0,174,310,54fc4ce8bec38b2909c162204a5818f1,baf2c505b7b58912
+raw/train\猫\cat.4028.jpg,0,459,390,cd149119b11f23d77ba945990bc31fe3,e590883247765df3

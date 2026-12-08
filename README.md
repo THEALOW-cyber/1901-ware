@@ -3,14 +3,17 @@
 本仓库包含项目中 **B 部分（黑盒攻击）** 的完整实现：一个只依赖硬标签的
 Boundary Attack、逐图结果与查询统计、攻击成功案例、以及论文式方法章节。
 
-> **当前状态：只收到训练集，模型与测试集均未到位。**
-> A 提供的 54 张猫狗图片已放入 `data/train/`（28 猫 / 26 狗，MD5 与 A 的清洗清单
-> 54/54 匹配）。但其清洗清单路径前缀为 `raw/train\`，确认这是**训练集**，
-> 不是测试集。同时**没有模型权重、没有 `predict_fn`、没有 `splits.json`**，
-> 因此暂时无法做真实攻击——攻击必须向一个训练好的模型查询标签。
-> 仓库自带的占位模型准确率约 52%（随机水平），不能用它出结果。
-> 当前 `results/` 与 `report/figures/` 中的数字全部来自合成 demo 数据，
-> **不能写进最终实验结果的报告**。等 A 补齐测试集与模型后按下文步骤切换。
+> **当前状态：A 的全部交付已到位，真实攻击已跑通。**
+> A 交付：ResNet-18 权重 `weights/best.pt`、固定划分 `splits/`（38/8/8，seed 42）、
+> 干净指标 `runs/baseline/metrics.json`，以及此前的 54 张训练集图片。
+> B 按权重还原了模型定义（`model/resnet18.py`）、封装了 `predict_fn`
+> （`model/model_wrapper.py`），并把测试划分的 8 张图导出到 `data/test/`。
+> `results/` 与 `report/figures/` 已是**真实模型**上的结果；demo 结果备份在
+> `results_demo/`。
+>
+> ⚠ **重要**：A 的模型在测试集上干净准确率只有 **0.5**（8 张 4 对 4 错），
+> 与验证集 0.875 差距很大。已独立复现确认，详见 `docs/NOTES_test_acc.md`。
+> 这直接影响 B 的可评估样本数（仅 4 张）和 C 的防御基线，三人需共同确认如何处理。
 
 ## 目录结构
 
@@ -19,7 +22,15 @@ Boundary Attack、逐图结果与查询统计、攻击成功案例、以及论�
 ├── README.md                      本文件
 ├── requirements.txt               依赖
 ├── configs/
-│   └── attack_config.json         数据集 / 模型 / 攻击 / 输出配置
+│   ├── attack_config.json         真实实验配置（当前）
+│   └── attack_config_demo.json    demo 配置（备份）
+├── weights/
+│   └── best.pt                    A 的 ResNet-18 权重（43MB）
+├── splits/                        A 的固定划分 train/val/test.csv + split_manifest.json
+├── runs/baseline/metrics.json     A 的干净指标
+├── model/
+│   ├── resnet18.py                按权重还原的模型定义
+│   └── model_wrapper.py           ★ predict_fn（A→B 接口实现）
 ├── src/
 │   ├── interface.py               ★ A→B 预测接口契约（必读）
 │   ├── boundary_attack.py         ★ label-only Boundary Attack 核心算法
@@ -31,6 +42,7 @@ Boundary Attack、逐图结果与查询统计、攻击成功案例、以及论�
 │   └── run_attack.py              ★ 端到端主入口
 ├── docs/
 │   ├── interface_contract.md      给 A 的接口说明：A 需要交付什么
+│   ├── NOTES_test_acc.md          ★ test_acc=0.5 问题分析与全项目影响
 │   └── data_provenance/           A 的数据清洗元数据（可复现证据）
 ├── report/
 │   ├── B_attack_method.md         ★ B 负责的论文式报告章节
@@ -41,7 +53,9 @@ Boundary Attack、逐图结果与查询统计、攻击成功案例、以及论�
 │   └── success_cases/             攻击成功案例（原图 / 对抗图 / 差异）
 ├── data/
 │   ├── train/                     A 提供的训练集（54 张 + manifest.csv）
-│   └── test/                      ★ 测试集仍缺（A 待补）
+│   └── test/                      固定测试集 8 张（按 splits/test.csv 导出）
+├── results_demo/                  demo 结果备份（非结论）
+├── report/figures_demo/           demo 图备份
 └── tests/
     └── test_pipeline.py           自检：接口契约 + 攻击有效性
 ```
@@ -59,37 +73,36 @@ PYTHONPATH=. python -m pytest tests/ -q        # 可选：自检
 运行后会在 `results/` 和 `report/figures/` 生成逐图 CSV、汇总 JSON、查询数柱状图、
 扰动散点图和成功案例对照图。
 
-## 切换到 A 的真实模型（正式实验必做）
+## 复现实验
 
-1. **放数据**：把 A 固定的测试集按 `docs/interface_contract.md` 的布局放进
-   `data/test/`（`cat/` 与 `dog/` 两个子目录，或 `manifest.csv`）。
-2. **包接口**：让 A 提供一个返回硬标签的预测函数，例如：
+默认配置 `configs/attack_config.json` 指向 A 的真实模型与固定测试集，
+直接运行主脚本即可复现真实结果：
 
-   ```python
-   # my_model.py  (A 提供)
-   import numpy as np
-   import torch
+```bash
+PYTHONPATH=. python scripts/run_attack.py --config configs/attack_config.json
+```
 
-   model = load_checkpoint("weights/cnn.pt")   # A 的真实 CNN
+要跑回 demo（合成数据 + 占位模型），切换到备份配置：
 
-   def predict_fn(images: np.ndarray) -> np.ndarray:
-       x = torch.from_numpy(images).permute(0, 3, 1, 2).float()
-       with torch.no_grad():
-           logits = model(x)
-       return logits.argmax(dim=1).numpy().astype(np.int64)
-   ```
+```bash
+PYTHONPATH=. python scripts/run_attack.py --config configs/attack_config_demo.json
+```
 
-3. **改配置** `configs/attack_config.json`：
+依赖：Python 3.10+、`numpy`、`Pillow`、`torch`（CPU 版即可）。
 
-   ```json
-   "dataset": { "mode": "real", "test_root": "data/test", ... },
-   "model":   { "predict_fn": "my_model:predict_fn", "is_demo": false }
-   ```
+### A 的模型如何接进来的
 
-4. **重新运行**主脚本，此时输出才是可写入报告的实验结果。
-
-接口契约的精确定义（形状、 dtype、值域、只返回标签）见
+A 只交了权重、没交训练代码。B 按权重键名还原出标准 torchvision ResNet-18
+（`model/resnet18.py`，`load_state_dict(strict=True)` 全部键匹配），
+并在 `model/model_wrapper.py` 封装成符合契约的 `predict_fn`：
+输入 NHWC float32 [0,1]，预处理为 $[0,1]\to[-1,1]$，输出整数硬标签。
+该预处理经复现 val=0.875 验证与 A 一致。接口契约见
 [`docs/interface_contract.md`](docs/interface_contract.md)。
+
+### 评估方法
+
+只对模型干净预测正确的样本发起攻击（标准协议），模型本来就判错的样本
+在逐图表中以 `evaluable=0` 保留但不计入成功率。详见报告第 3.1 节。
 
 ## 攻击方法一句话说明
 

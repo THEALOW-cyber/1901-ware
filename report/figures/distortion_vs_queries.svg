@@ -2,39 +2,23 @@
 <rect width="100%" height="100%" fill="#ffffff"/>
 <text x="24" y="34" font-family="sans-serif" font-size="17" font-weight="600" fill="#1f2933">Distortion vs. query budget (successful attacks)</text>
 <line x1="66" y1="60.0" x2="736" y2="60.0" stroke="#e4e7eb" stroke-width="1"/>
-<text x="58" y="64.0" text-anchor="end" font-family="sans-serif" font-size="11" fill="#7b8794">0.400</text>
+<text x="58" y="64.0" text-anchor="end" font-family="sans-serif" font-size="11" fill="#7b8794">0.300</text>
 <line x1="66" y1="138.5" x2="736" y2="138.5" stroke="#e4e7eb" stroke-width="1"/>
-<text x="58" y="142.5" text-anchor="end" font-family="sans-serif" font-size="11" fill="#7b8794">0.300</text>
+<text x="58" y="142.5" text-anchor="end" font-family="sans-serif" font-size="11" fill="#7b8794">0.225</text>
 <line x1="66" y1="217.0" x2="736" y2="217.0" stroke="#e4e7eb" stroke-width="1"/>
-<text x="58" y="221.0" text-anchor="end" font-family="sans-serif" font-size="11" fill="#7b8794">0.200</text>
+<text x="58" y="221.0" text-anchor="end" font-family="sans-serif" font-size="11" fill="#7b8794">0.150</text>
 <line x1="66" y1="295.5" x2="736" y2="295.5" stroke="#e4e7eb" stroke-width="1"/>
-<text x="58" y="299.5" text-anchor="end" font-family="sans-serif" font-size="11" fill="#7b8794">0.100</text>
+<text x="58" y="299.5" text-anchor="end" font-family="sans-serif" font-size="11" fill="#7b8794">0.075</text>
 <line x1="66" y1="374.0" x2="736" y2="374.0" stroke="#e4e7eb" stroke-width="1"/>
 <text x="58" y="378.0" text-anchor="end" font-family="sans-serif" font-size="11" fill="#7b8794">0.000</text>
-<circle cx="736.0" cy="74.0" r="6" fill="#c0392b" fill-opacity="0.8"><title>cat_000: 1000 queries, L2=0.3821</title></circle>
-<text x="745.0" y="66.0" font-family="sans-serif" font-size="9" fill="#52606d">cat_000</text>
-<circle cx="736.0" cy="100.8" r="6" fill="#c0392b" fill-opacity="0.8"><title>cat_001: 1000 queries, L2=0.3481</title></circle>
-<text x="745.0" y="92.8" font-family="sans-serif" font-size="9" fill="#52606d">cat_001</text>
-<circle cx="736.0" cy="99.7" r="6" fill="#c0392b" fill-opacity="0.8"><title>cat_002: 1000 queries, L2=0.3494</title></circle>
-<text x="745.0" y="91.7" font-family="sans-serif" font-size="9" fill="#52606d">cat_002</text>
-<circle cx="736.0" cy="71.5" r="6" fill="#c0392b" fill-opacity="0.8"><title>cat_003: 1000 queries, L2=0.3853</title></circle>
-<text x="745.0" y="63.5" font-family="sans-serif" font-size="9" fill="#52606d">cat_003</text>
-<circle cx="736.0" cy="76.1" r="6" fill="#c0392b" fill-opacity="0.8"><title>cat_004: 1000 queries, L2=0.3795</title></circle>
-<text x="745.0" y="68.1" font-family="sans-serif" font-size="9" fill="#52606d">cat_004</text>
-<circle cx="736.0" cy="75.5" r="6" fill="#c0392b" fill-opacity="0.8"><title>cat_005: 1000 queries, L2=0.3802</title></circle>
-<text x="745.0" y="67.5" font-family="sans-serif" font-size="9" fill="#52606d">cat_005</text>
-<circle cx="736.0" cy="76.6" r="6" fill="#c0392b" fill-opacity="0.8"><title>dog_000: 1000 queries, L2=0.3789</title></circle>
-<text x="745.0" y="68.6" font-family="sans-serif" font-size="9" fill="#52606d">dog_000</text>
-<circle cx="736.0" cy="65.4" r="6" fill="#c0392b" fill-opacity="0.8"><title>dog_001: 1000 queries, L2=0.3931</title></circle>
-<text x="745.0" y="57.4" font-family="sans-serif" font-size="9" fill="#52606d">dog_001</text>
-<circle cx="736.0" cy="162.6" r="6" fill="#c0392b" fill-opacity="0.8"><title>dog_002: 1000 queries, L2=0.2692</title></circle>
-<text x="745.0" y="154.6" font-family="sans-serif" font-size="9" fill="#52606d">dog_002</text>
-<circle cx="736.0" cy="66.9" r="6" fill="#c0392b" fill-opacity="0.8"><title>dog_003: 1000 queries, L2=0.3912</title></circle>
-<text x="745.0" y="58.9" font-family="sans-serif" font-size="9" fill="#52606d">dog_003</text>
-<circle cx="736.0" cy="69.6" r="6" fill="#c0392b" fill-opacity="0.8"><title>dog_004: 1000 queries, L2=0.3878</title></circle>
-<text x="745.0" y="61.6" font-family="sans-serif" font-size="9" fill="#52606d">dog_004</text>
-<circle cx="736.0" cy="79.3" r="6" fill="#c0392b" fill-opacity="0.8"><title>dog_005: 1000 queries, L2=0.3754</title></circle>
-<text x="745.0" y="71.3" font-family="sans-serif" font-size="9" fill="#52606d">dog_005</text>
+<circle cx="736.0" cy="97.6" r="6" fill="#c0392b" fill-opacity="0.8"><title>dog_02: 1000 queries, L2=0.2641</title></circle>
+<text x="745.0" y="89.6" font-family="sans-serif" font-size="9" fill="#52606d">dog_02</text>
+<circle cx="736.0" cy="211.2" r="6" fill="#c0392b" fill-opacity="0.8"><title>cat_04: 1000 queries, L2=0.1555</title></circle>
+<text x="745.0" y="203.2" font-family="sans-serif" font-size="9" fill="#52606d">cat_04</text>
+<circle cx="736.0" cy="161.9" r="6" fill="#c0392b" fill-opacity="0.8"><title>cat_06: 1000 queries, L2=0.2026</title></circle>
+<text x="745.0" y="153.9" font-family="sans-serif" font-size="9" fill="#52606d">cat_06</text>
+<circle cx="736.0" cy="318.7" r="6" fill="#c0392b" fill-opacity="0.8"><title>cat_07: 1000 queries, L2=0.0528</title></circle>
+<text x="745.0" y="310.7" font-family="sans-serif" font-size="9" fill="#52606d">cat_07</text>
 <text x="401.0" y="426" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#52606d">oracle queries</text>
 <text x="14" y="217.0" text-anchor="middle" transform="rotate(-90 14 217.0)" font-family="sans-serif" font-size="12" fill="#52606d">normalized L2</text>
 </svg>
