@@ -1,0 +1,48 @@
+{
+  "note": "Ablation: adaptive step size vs fixed. Both hit 1000-query budget; no meaningful improvement.",
+  "fixed_step": {
+    "mean_queries": 1000,
+    "mean_l2_normalized": 0.1688,
+    "per_image": {
+      "dog_02": [
+        1000,
+        0.2641
+      ],
+      "cat_04": [
+        1000,
+        0.1555
+      ],
+      "cat_06": [
+        1000,
+        0.2026
+      ],
+      "cat_07": [
+        1000,
+        0.0528
+      ]
+    }
+  },
+  "adaptive_step": {
+    "mean_queries": 1000,
+    "mean_l2_normalized": 0.1684,
+    "per_image": {
+      "dog_02": [
+        1000,
+        0.268
+      ],
+      "cat_04": [
+        1000,
+        0.1541
+      ],
+      "cat_06": [
+        1000,
+        0.2
+      ],
+      "cat_07": [
+        1000,
+        0.0513
+      ]
+    }
+  },
+  "conclusion": "Not merged into main implementation; documented as a real ablation record."
+}

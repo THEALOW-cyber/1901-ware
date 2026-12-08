@@ -12,8 +12,9 @@ Boundary Attack、逐图结果与查询统计、攻击成功案例、以及论�
 > `results_demo/`。
 >
 > ⚠ **重要**：A 的模型在测试集上干净准确率只有 **0.5**（8 张 4 对 4 错），
-> 与验证集 0.875 差距很大。已独立复现确认，详见 `docs/NOTES_test_acc.md`。
-> 这直接影响 B 的可评估样本数（仅 4 张）和 C 的防御基线，三人需共同确认如何处理。
+> 与验证集 0.875 差距很大。已独立复现并诊断（三划分 0.632/0.875/0.5，预测不塌缩，
+> 属小样本高方差），详见 `docs/NOTES_test_acc.md`。**B 侧决定接受 0.5 为基线如实报告**，
+> 不越界替 A 重训；可评估样本仅 4 张。若 A 后续重训，替换 `weights/best.pt` 重跑即可。
 
 ## 目录结构
 
@@ -56,6 +57,10 @@ Boundary Attack、逐图结果与查询统计、攻击成功案例、以及论�
 │   └── test/                      固定测试集 8 张（按 splits/test.csv 导出）
 ├── results_demo/                  demo 结果备份（非结论）
 ├── report/figures_demo/           demo 图备份
+├── experiments/                   消融与诊断实验（可复现）
+│   ├── ablation_adaptive_step.py  自适应步长消融（已尝试，未采纳）
+│   ├── ablation_result.json       消融对照数据
+│   └── diagnose_model.py          test_acc=0.5 三划分诊断
 └── tests/
     └── test_pipeline.py           自检：接口契约 + 攻击有效性
 ```
