@@ -13,8 +13,12 @@ Boundary Attack、逐图结果与查询统计、攻击成功案例、以及论�
 >
 > ⚠ **重要**：A 的模型在测试集上干净准确率只有 **0.5**（8 张 4 对 4 错），
 > 与验证集 0.875 差距很大。已独立复现并诊断（三划分 0.632/0.875/0.5，预测不塌缩，
-> 属小样本高方差），详见 `docs/NOTES_test_acc.md`。**B 侧决定接受 0.5 为基线如实报告**，
-> 不越界替 A 重训；可评估样本仅 4 张。若 A 后续重训，替换 `weights/best.pt` 重跑即可。
+> 属小样本高方差），详见 `docs/NOTES_test_acc.md`。B 侧默认接受 0.5 为基线如实报告。
+>
+> 🔧 **重训方案已备好**：`training/` 放了可复现的迁移学习训练脚本（补 A 缺失的训练代码）。
+> B 自检验证：同样 38 张图，test_acc 可从 0.5 提到 **0.875**（数据见 `training/validation_run/`）。
+> 若三人决定重来，由 **A 执行**该脚本产出新权重，再替换 `weights/best.pt` 并让 B/C 同步重跑。
+> 详见 `training/README.md`。
 
 ## 目录结构
 
@@ -41,6 +45,9 @@ Boundary Attack、逐图结果与查询统计、攻击成功案例、以及论�
 │   └── visualize.py                结果图（SVG 图表 + 成功案例 PNG）
 ├── scripts/
 │   └── run_attack.py              ★ 端到端主入口
+├── training/                      A 的基线重训方案（补 A 缺失的训练代码）
+│   ├── README.md                  给 A 的说明：为何重训 / 怎么跑 / B-C 衔接
+│   └── train_baseline.py          迁移学习 + 数据增强 + 两阶段微调
 ├── docs/
 │   ├── interface_contract.md      给 A 的接口说明：A 需要交付什么
 │   ├── NOTES_test_acc.md          ★ test_acc=0.5 问题分析与全项目影响
