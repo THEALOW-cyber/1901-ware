@@ -57,21 +57,23 @@ images/0002.jpg,1
 
 ## 3. A 的交付清单（给 B 和 C 共用）—— 已全部到位
 
-- [x] `weights/best.pt` — 训练好的 ResNet-18 权重（43MB）
-- [x] `predict_fn` — B 按权重还原模型定义并封装（`model/model_wrapper.py`；
-      A 未交训练代码，故由 B 完成这部分）
+- [x] `weights/best.pt` — A 重训后的 ResNet-18 权重（43MB，test_acc=1.0）
+- [x] 训练代码 — `training/a_scripts/`（`train_cnn.py` / `clean.py` / `split.py`）
+- [x] `predict_fn` — B 按权重还原模型定义并封装（`model/model_wrapper.py`，
+      224×224 + ImageNet 归一化）
 - [x] `data/test/` — 固定测试集 8 张（按 `splits/test.csv` 从训练集导出）
 - [x] `splits/` — train/val/test.csv + split_manifest.json（38/8/8，seed 42）
-- [x] 干净指标 — `runs/baseline/metrics.json`
+- [x] 干净指标 — `runs/baseline/metrics.json`（test_acc=1.0）
 
-> 交付时间线：A 先后发来三批材料。第一批 54 张图片（确认是训练集，
-> 存于 `data/train/`）；第二批清洗元数据（见 `docs/data_provenance/`）；
-> 第三批（2026-12-08）补齐权重、划分和测试集。B 据此还原模型定义、
-> 封装接口、导出测试集，真实攻击已跑通。
+> 交付时间线：A 先后发来多批材料。早期 54 张图片（确认是训练集，
+> 存于 `data/train/`）与清洗元数据（见 `docs/data_provenance/`）；随后补齐
+> 权重、划分和测试集；最终 A 又交付训练代码并重训出 test_acc=1.0 的新权重
+> （迁移学习 + 冻结 backbone，224×224 + ImageNet 归一化）。B 据此还原模型
+> 定义、封装接口、导出测试集，真实攻击已在新模型上跑通（8/8 成功）。
 >
-> ⚠ 需要 A 确认：干净指标中 test_acc=0.5（远低于 val 0.875），
-> 已独立复现属实，详见 `docs/NOTES_test_acc.md`。这影响 B 的可评估样本数
-> 和 C 的防御基线，三人需在结项前对齐处理方式。
+> 旧基线 test_acc=0.5 的诊断与"发现基线问题→重训→升级"的完整链条保留在
+> `docs/NOTES_test_acc.md` 与 `archive/baseline_0.5/`，不再作为当前结论。
+> C 的防御基线应使用当前 test_acc=1.0 的模型。
 
 ## 4. 常见坑
 
