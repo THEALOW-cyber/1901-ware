@@ -51,6 +51,7 @@ Boundary Attack、逐图结果与查询统计、攻击成功案例、以及论�
 │   └── baseline_0.5/              ★ 旧基线留痕：0.5 权重 + 结果 + 当时报告
 ├── docs/
 │   ├── interface_contract.md      给 A 的接口说明：A 需要交付什么
+│   ├── PPT_alignment.md           ★ 与期中 PPT 逐页对照：哪些对齐、哪些是差距、哪些属 C
 │   ├── HANDOFF_to_C.md            ★ 给 C 的交接说明（对抗样本 + 评估协议）
 │   ├── NOTES_test_acc.md          ★ 旧基线 0.5 的诊断记录与重训前后对比
 │   └── data_provenance/           A 的数据清洗元数据（可复现证据）
@@ -122,7 +123,13 @@ ImageNet 预训练 + 冻结 backbone 的标准 torchvision ResNet-18，输入 22
 ### 评估方法
 
 只对模型干净预测正确的样本发起攻击（标准协议），模型本来就判错的样本
-在逐图表中以 `evaluable=0` 保留但不计入成功率。详见报告第 3.1 节。
+在逐图表中以 `evaluable=0` 保留但不计入成功率。详见报告第 3.2 节。
+
+## 与期中 PPT 的差异
+
+期中 PPT 是规划文档（自标 preliminary / values to be re-measured），与实测的差异已逐页列明：
+数据集规模与分辨率、模型结构、查询成本、$L_\infty$ 预算、防御归属。
+摘要见报告第 3.1 节，完整对照见 [`docs/PPT_alignment.md`](docs/PPT_alignment.md)。
 
 ## 攻击方法一句话说明
 
@@ -134,7 +141,7 @@ $y^\ast$（对 violating/狗图即 normal/猫，对应 PPT 的 dodging 目标）
 
 ## 与其他部分的衔接
 
-- **A** 提供：CNN 权重、固定测试划分、硬标签预测接口。
+- **A** 提供：分类模型权重（ResNet-18）、固定测试划分（307 张）、硬标签预测接口。
 - **B（本仓库）** 提供：攻击代码、逐图结果表、成功案例、攻击方法章节。
 - **C** 用 `scripts/load_adversarial_bundle.py` 一行加载全部对抗样本（float32、
   NHWC [0,1]、按 ids 对齐）做「防御前后」对比即可，**无需改动 B 的代码**；

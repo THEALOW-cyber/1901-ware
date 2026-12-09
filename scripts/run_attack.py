@@ -292,6 +292,11 @@ def main() -> None:
 
     success_dir = resolve(out_cfg["success_dir"])
     if pairs:
+        # Drop display images left over from a previous (possibly different)
+        # run, so the directory always matches the current results table.
+        for pattern in ("*_original.png", "*_adversarial.png", "success_cases.png"):
+            for old in success_dir.glob(pattern):
+                old.unlink()
         success_case_grid(pairs, success_dir / "success_cases.png")
         for name, original, adversarial in pairs:
             save_image(original, success_dir / f"{name}_original.png")
