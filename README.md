@@ -131,6 +131,10 @@ ImageNet 预训练 + 冻结 backbone 的标准 torchvision ResNet-18，输入 22
 数据集规模与分辨率、模型结构、查询成本、$L_\infty$ 预算、防御归属。
 摘要见报告第 3.1 节，完整对照见 [`docs/PPT_alignment.md`](docs/PPT_alignment.md)。
 
+其中防御侧已决定**降级**：PPT 的"3 模型投票（CNN / ResNet / VGG）"改为"单模型 + 输入变换集成"
+与三类防御（JPEG / 中值滤波 / 对抗训练），不再训练 CNN 与 VGG。理由见
+`docs/PPT_alignment.md` §3.1。
+
 ## 攻击方法一句话说明
 
 Boundary Attack 是 decision-based 的 **targeted** 攻击：攻击前先固定目标类
