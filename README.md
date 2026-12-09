@@ -117,10 +117,11 @@ ImageNet 预训练 + 冻结 backbone 的标准 torchvision ResNet-18，输入 22
 
 ## 攻击方法一句话说明
 
-Boundary Attack 是 decision-based 攻击：从一个已被误分类的远点出发，
-交替执行「向原图收缩」和「沿决策边界正交滑动」，只用模型返回的硬标签判断
-是否仍被误分类，全程不需要梯度、logits 或概率。详见
-[`report/B_attack_method.md`](report/B_attack_method.md)。
+Boundary Attack 是 decision-based 的 **targeted** 攻击：攻击前先固定目标类
+$y^\ast$（对 violating/狗图即 normal/猫，对应 PPT 的 dodging 目标），从一个
+被判成目标类的远点出发，交替执行「向原图收缩」和「沿决策边界正交滑动」，
+只用模型返回的硬标签判断是否到达目标类，全程不需要梯度、logits 或概率。
+详见 [`report/B_attack_method.md`](report/B_attack_method.md)。
 
 ## 与其他部分的衔接
 

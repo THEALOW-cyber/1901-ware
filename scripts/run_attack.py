@@ -1,16 +1,18 @@
 #!/usr/bin/env python3
-"""End-to-end runner for the label-only boundary attack (B part).
+"""End-to-end runner for the targeted label-only boundary attack (B part).
 
 Usage
 -----
     python scripts/run_attack.py --config configs/attack_config.json
 
-With the default config this uses the DEMO model and DEMO dataset, so the whole
-pipeline is runnable today.  To run against A's real model:
-    1. put A's fixed test split in data/test/ (see docs/interface_contract.md)
-    2. write A's hard-label wrapper and point `model.predict_fn` at it
-    3. set `dataset.mode` to "real" and `model.is_demo` to false in the config
-    4. re-run this script
+The default config points at A's real model and fixed test split, so one command
+reproduces the reported results.  The DEMO path (synthetic data + placeholder
+model) is preserved only as a backup config, configs/attack_config_demo.json.
+
+Each attack is TARGETED: the goal class is fixed before the run.  For a
+violating (dog) image the target is normal (cat), i.e. dodging, which is the
+GOAL defined in the project threat model.  Results are reported with the dog
+subset as the primary dodging metric and the full set as a secondary view.
 
 Outputs (all paths relative to the repository root):
     results/per_image_results.csv   one row per test image
@@ -69,6 +71,15 @@ def summarize(results: list[dict], is_demo: bool) -> dict:
             "max": round(float(arr.max()), 6),
         }
 
+    # Primary metric: dodging (violating -> normal), i.e. the dog subset whose
+    # target class is 0 (normal/cat).  This matches the GOAL in the threat model.
+    dodging = [
+        r
+        for r in evaluated
+        if int(r["true_label"]) == 1 and int(r.get("target_label") or 0) == 0
+    ]
+    dodging_ok = [r for r in dodging if r["success"]]
+
     return {
         "data_source": "DEMO_SYNTHETIC" if is_demo else "REAL_TEST_SET",
         "warning": (
@@ -76,6 +87,7 @@ def summarize(results: list[dict], is_demo: bool) -> dict:
             if is_demo
             else None
         ),
+        "goal": "targeted evasion / dodging (violating->normal)",
         "num_images_total": len(results),
         "num_images_evaluated": n,
         "num_images_skipped": len(skipped),
@@ -89,6 +101,17 @@ def summarize(results: list[dict], is_demo: bool) -> dict:
         "successful_queries": stats([float(r["queries"]) for r in succeeded]),
         "l2_normalized": stats(l2s),
         "linf": stats(linfs),
+        "dodging": {
+            "num_images": len(dodging),
+            "num_success": len(dodging_ok),
+            "attack_success_rate": (
+                round(len(dodging_ok) / len(dodging), 4) if dodging else None
+            ),
+            "queries": stats([float(r["queries"]) for r in dodging]),
+            "successful_queries": stats([float(r["queries"]) for r in dodging_ok]),
+            "l2_normalized": stats([float(r["l2_normalized"]) for r in dodging_ok]),
+            "linf": stats([float(r["linf"]) for r in dodging_ok]),
+        },
         "per_image": results,
     }
 
@@ -159,12 +182,19 @@ def main() -> None:
                 elapsed_seconds=0.0,
             )
         else:
-            # Attack target = the model's clean prediction (== true label here).
-            # Reference = a real image of the opposite class, for robust init.
-            opposite = 1 - orig_pred
-            ref = ref_by_class.get(opposite)
+            # TARGETED: fix the goal class before the run.  For a violating
+            # (dog, label=1) image the target is normal (cat, label=0), i.e.
+            # dodging.  Reference = a real image of the target class, for
+            # robust init when pure noise lands in the wrong class.
+            target = 1 - orig_pred
+            ref = ref_by_class.get(target)
             result = attack.attack(
-                image, orig_pred, image_id, seed_offset=idx, init_reference=ref
+                image,
+                orig_pred,
+                image_id,
+                seed_offset=idx,
+                init_reference=ref,
+                target_label=target,
             )
             result.orig_pred = orig_pred
             result.evaluable = True

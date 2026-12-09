@@ -1,27 +1,37 @@
-"""Label-only (decision-based) Boundary Attack.
+"""Label-only (decision-based) TARGETED Boundary Attack.
 
 Reference
 ---------
-Brendel, Rauber, Bethge (2018), "Decision-Based Adversarial Attacks:
+Brendel, Rauber & Bethge (2018), "Decision-Based Adversarial Attacks:
 Reliable Attacks Against Black-Box Machine Learning Models", ICLR 2018.
 
 Why this works with labels only
 -------------------------------
 The attack never needs logits, probabilities or gradients.  It only needs an
-oracle that answers "is this image still classified as its original class?".
-That answer is available from hard labels alone, which is exactly the
-label-only threat model required by the project.
+oracle that answers "is this image labelled as the TARGET class?".  That answer
+is available from hard labels alone, which is exactly the label-only threat
+model required by the project.
 
-Algorithm (untargeted)
-----------------------
-1. Initialization: find ANY point far from the original that the model labels
-   as something other than the true class.
+Targeted goal (matches the project threat model)
+------------------------------------------------
+The desired output class is fixed before the attack starts: for a violating
+(dog) image the target is normal (cat).  This is *targeted* evasion / dodging,
+not an untargeted "flip any class" attack.  An adversarial point is one whose
+label equals ``target_label``.
+
+Algorithm
+---------
+1. Initialization: find a point far from the original that the model labels
+   as ``target_label``.  Besides noise, a real image of the target class is
+   used as a fallback (standard, and valid label-only, since the attacker may
+   query any image).
 2. Boundary walk, repeated until the query budget runs out:
    a. Move the current adversarial point a small step TOWARDS the original.
-      If the label is still wrong, accept the move (perturbation shrank).
-   b. Otherwise take a random step ORTHOGONAL to the current perturbation,
-      and accept it if the label stays wrong.  This slides along the decision
-      boundary to find a direction in which step (a) can succeed again.
+      If the label is still the target, accept the move (perturbation shrank).
+   b. Otherwise binary-search the crossing for a point precisely on the
+      boundary, then take random steps ORTHOGONAL to the perturbation and keep
+      one if it stays in the target class.  This slides along the boundary to
+      find a direction in which step (a) can succeed again.
 3. Return the smallest successfully adversarial point found.
 """
 
@@ -51,6 +61,7 @@ class AttackResult:
     elapsed_seconds: float
     orig_pred: Optional[int] = None
     evaluable: bool = True
+    target_label: Optional[int] = None
     l2: float = 0.0
     l2_normalized: float = 0.0
     linf: float = 0.0
@@ -64,6 +75,7 @@ class AttackResult:
             "true_label": self.true_label,
             "orig_pred": self.orig_pred,
             "evaluable": int(self.evaluable),
+            "target_label": self.target_label,
             "adversarial_label": self.adversarial_label,
             "success": int(self.success),
             "queries": self.queries,
@@ -78,7 +90,7 @@ class AttackResult:
 
 
 class BoundaryAttack:
-    """Untargeted label-only boundary attack.
+    """Targeted label-only boundary attack.
 
     Args:
         predict_fn: hard-label oracle, see src/interface.py.
@@ -86,11 +98,11 @@ class BoundaryAttack:
         step_size: FRACTION of the current distance moved towards the original
             per successful step (e.g. 0.2 = shrink by 20% each step).
         bisection_steps: when a shrink step crosses the boundary, run this many
-            binary-search queries between the last adversarial point and the
+            binary-search queries between the last target-class point and the
             crossed point to land precisely on the boundary.
         ortho_step: FRACTION of the current distance used for a sideways step.
         ortho_trials: number of sideways attempts when a shrink step fails.
-        init_noise: starting noise scale for finding an adversarial point.
+        init_noise: starting noise scale for finding a target-class point.
         target_l2_normalized: early-stop threshold on normalized L2 distortion.
         patience: stop after this many iterations without a better point.
         seed: base random seed; each image uses seed + image index.
@@ -134,19 +146,20 @@ class BoundaryAttack:
         self,
         original: np.ndarray,
         true_label: int,
+        target_label: int,
         init_reference: Optional[np.ndarray] = None,
     ) -> Optional[np.ndarray]:
-        """Find a starting point the model misclassifies.
+        """Find a starting point the model labels as ``target_label``.
 
         Tries, in order:
           1. noise added to the original (with growing scale),
           2. pure random images (often out-of-distribution),
-          3. a real image of the OTHER class (`init_reference`), if provided.
+          3. a real image of the target class (`init_reference`), if provided.
 
         Step 3 matters for strong / biased models: a frozen-backbone classifier
-        can label every random or OOD image as one class, making pure-noise
+        can label every random or OOD image as one class, making target-class
         initialisation impossible for the other class.  Starting from a genuine
-        opposite-class sample is the standard Boundary Attack initialisation and
+        target-class sample is the standard Boundary Attack initialisation and
         is valid under label-only (the attacker may query any image).
         """
         scale = self.init_noise
@@ -157,7 +170,7 @@ class BoundaryAttack:
                 np.float32
             )
             candidate = np.clip(original + scale * noise, 0.0, 1.0)
-            if self._label(candidate) != true_label:
+            if self._label(candidate) == target_label:
                 return candidate
             scale *= 1.2
         # Fallback 1: pure random images.
@@ -167,9 +180,9 @@ class BoundaryAttack:
             candidate = self._rng.uniform(0.0, 1.0, size=original.shape).astype(
                 np.float32
             )
-            if self._label(candidate) != true_label:
+            if self._label(candidate) == target_label:
                 return candidate
-        # Fallback 2: a real opposite-class reference image, with tiny jitter.
+        # Fallback 2: a real target-class reference image, with tiny jitter.
         if init_reference is not None:
             ref = np.asarray(init_reference, dtype=np.float32)
             for _ in range(20):
@@ -177,7 +190,7 @@ class BoundaryAttack:
                     return None
                 jitter = self._rng.normal(0.0, 0.02, size=ref.shape).astype(np.float32)
                 candidate = np.clip(ref + jitter, 0.0, 1.0)
-                if self._label(candidate) != true_label:
+                if self._label(candidate) == target_label:
                     return candidate
         return None
 
@@ -188,41 +201,51 @@ class BoundaryAttack:
         image_id: str,
         seed_offset: int = 0,
         init_reference: Optional[np.ndarray] = None,
+        target_label: Optional[int] = None,
     ) -> AttackResult:
-        """Attack a single image.
+        """Attack a single image towards a fixed target class.
 
         Args:
             image: float32 NHWC array in [0, 1].
             true_label: the image's ground-truth / original predicted label.
             image_id: identifier written into the results table.
             seed_offset: usually the image index, keeps runs reproducible.
-            init_reference: optional real image of the opposite class, used to
+            init_reference: optional real image of the target class, used to
                 initialise when pure-noise initialisation fails (see _initialize).
+            target_label: fixed target class.  Defaults to the other class in a
+                binary problem (``1 - true_label``); for a violating (dog)
+                image this is normal (cat), i.e. dodging.
         """
         original = np.asarray(image, dtype=np.float32)
+        true_label = int(true_label)
+        if target_label is None:
+            target_label = 1 - true_label
+        target_label = int(target_label)
         self._rng = np.random.default_rng(self.seed + seed_offset)
         self._queries = 0
         start = time.time()
 
-        adv = self._initialize(original, true_label, init_reference)
+        adv = self._initialize(original, true_label, target_label, init_reference)
         init_queries = self._queries
         if adv is None:
             return AttackResult(
                 image_id=image_id,
-                true_label=int(true_label),
-                adversarial_label=int(true_label),
+                true_label=true_label,
+                adversarial_label=true_label,
                 success=False,
                 queries=self._queries,
                 init_queries=init_queries,
                 iterations=0,
                 elapsed_seconds=time.time() - start,
+                target_label=target_label,
             )
 
         best_adv = adv.copy()
         best_l2 = float(np.linalg.norm(adv - original))
         # The label of each accepted point is already known from the query that
         # accepted it.  Tracking it avoids an extra final query beyond budget.
-        # Initialization guaranteed adv is adversarial, so this label is real.
+        # Initialization guaranteed adv is in the target class, so this label
+        # is real.
         best_label: int = int(self._last_label)
         trials_without_improvement = 0
         iterations = 0
@@ -238,24 +261,24 @@ class BoundaryAttack:
             # original image, staying on the line adv -> original.
             toward = np.clip(adv - self.step_size * delta, 0.0, 1.0)
             label_toward = self._label(toward)
-            if label_toward != true_label:
-                # Still adversarial: accept the smaller perturbation.
+            if label_toward == target_label:
+                # Still in the target class: accept the smaller perturbation.
                 adv = toward
                 current_label = label_toward
             else:
                 # (b) We crossed the decision boundary.  Binary-search along
-                # the segment [adv (adversarial), toward (clean)] to land
+                # the segment [adv (target), toward (non-target)] to land
                 # precisely on the boundary instead of wasting the step.
                 low, high = adv.copy(), toward.copy()
-                current_label = label_toward  # label of `high` side (clean)
-                low_label = int(self._last_label)  # label of `adv`: adversarial
+                current_label = label_toward  # label of `high` side
+                low_label = int(self._last_label)  # label of `adv`: target
                 for _ in range(self.bisection_steps):
                     if self._queries >= self.max_queries:
                         break
                     mid = np.clip((low + high) / 2.0, 0.0, 1.0)
                     mid_label = self._label(mid)
-                    if mid_label != true_label:
-                        low = mid  # still adversarial, move closer to boundary
+                    if mid_label == target_label:
+                        low = mid  # still target, move closer to boundary
                         low_label = mid_label
                     else:
                         high = mid
@@ -288,7 +311,7 @@ class BoundaryAttack:
                         1.0,
                     )
                     side_label = self._label(sideways)
-                    if side_label != true_label:
+                    if side_label == target_label:
                         adv = sideways
                         current_label = side_label
                         accepted = True
@@ -311,11 +334,11 @@ class BoundaryAttack:
 
         final_metrics = distortion_metrics(original, best_adv)
         final_label = best_label
-        success = final_label != true_label
+        success = final_label == target_label
 
         return AttackResult(
             image_id=image_id,
-            true_label=int(true_label),
+            true_label=true_label,
             adversarial_label=final_label,
             success=bool(success),
             queries=self._queries,
@@ -326,5 +349,6 @@ class BoundaryAttack:
             l2_normalized=final_metrics["l2_normalized"],
             linf=final_metrics["linf"],
             l0=final_metrics["l0"],
+            target_label=target_label,
             best_adversarial=best_adv if success else None,
         )
