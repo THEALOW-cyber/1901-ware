@@ -6,20 +6,26 @@ docs/interface_contract.md:
     predict_fn(images) -> integer hard labels
     images : float32 NHWC array in [0, 1]
 
-Model details (from A's training code, training/a_scripts/train_cnn.py):
-    Architecture : torchvision-style ResNet-18, 2-class fc head
-    Checkpoint   : weights/best.pt  (state_dict, 122 keys, from runs/baseline_ft)
-    Training     : ImageNet-pretrained backbone (frozen) + trained fc head
+Model details (from A's final training code, training/a_scripts/train_cnn.py):
+    Architecture : torchvision ResNet-18, 2-class fc head
+    Checkpoint   : weights/best.pt  (state_dict, 122 keys, A's runs/baseline_ft)
+    Training     : ImageNet-pretrained backbone (frozen) + trained fc head,
+                   1438 train / 308 val / 307 test, seed 42
     Image size   : 224 x 224
     Normalization: ImageNet mean/std  ([0.485,0.456,0.406]/[0.229,0.224,0.225])
                    applied AFTER mapping the [0,1] input into the tensor.
-                   Verified by reproducing val=1.0 and test=1.0 on splits/test.csv.
+
+    IMPORTANT: A's eval pipeline is Resize(255) -> CenterCrop(224) -> Normalize.
+    The resize/crop is applied OFFLINE when exporting data/test/ (PNG, lossless),
+    so the arrays reaching predict_fn are already the exact 224x224 model inputs.
+    This predictor therefore does only NHWC->NCHW + normalization: applying a
+    second resize here would corrupt the adversarial perturbation.  Verified to
+    reproduce test_acc = 301/307 = 0.9805 on the 307-image test split.
 
 Reported metrics (runs/baseline/metrics.json):
-    seed=42, pretrained=True, freeze_backbone=True, epochs=50
-    best_val_acc = 1.0
-    test_acc     = 1.0   (was 0.5 with the earlier from-scratch 128px baseline;
-                          that model is archived under archive/baseline_0.5/)
+    seed=42, freeze_backbone=True, best_val_acc=0.9968, test_acc=0.9805
+    (earlier small 54-image subset and 0.5 baseline are archived under
+     archive/subset_54/ and archive/baseline_0.5/)
 """
 
 from __future__ import annotations

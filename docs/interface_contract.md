@@ -57,23 +57,26 @@ images/0002.jpg,1
 
 ## 3. A 的交付清单（给 B 和 C 共用）—— 已全部到位
 
-- [x] `weights/best.pt` — A 重训后的 ResNet-18 权重（43MB，test_acc=1.0）
+- [x] 完整数据集 — 清洗后 2053 张（猫 1028 / 狗 1025），`data/train/`
+- [x] `weights/best.pt` — A 最终 ResNet-18 权重（约 43MB，来自 `runs/baseline_ft`，
+      test_acc=0.9805）
 - [x] 训练代码 — `training/a_scripts/`（`train_cnn.py` / `clean.py` / `split.py`）
 - [x] `predict_fn` — B 按权重还原模型定义并封装（`model/model_wrapper.py`，
-      224×224 + ImageNet 归一化）
-- [x] `data/test/` — 固定测试集 8 张（按 `splits/test.csv` 从训练集导出）
-- [x] `splits/` — train/val/test.csv + split_manifest.json（38/8/8，seed 42）
-- [x] 干净指标 — `runs/baseline/metrics.json`（test_acc=1.0）
+      224×224 + ImageNet 归一化；Resize/CenterCrop 已离线前移到数据导出）
+- [x] `data/test/` — 固定测试集 307 张（按 `splits/test.csv` 导出，PNG 无损）
+- [x] `splits/` — train/val/test.csv + split_manifest.json（1438/308/307，seed 42）
+- [x] 干净指标 — `runs/baseline/metrics.json`（best_val_acc=0.9968，test_acc=0.9805）
 
-> 交付时间线：A 先后发来多批材料。早期 54 张图片（确认是训练集，
-> 存于 `data/train/`）与清洗元数据（见 `docs/data_provenance/`）；随后补齐
-> 权重、划分和测试集；最终 A 又交付训练代码并重训出 test_acc=1.0 的新权重
-> （迁移学习 + 冻结 backbone，224×224 + ImageNet 归一化）。B 据此还原模型
-> 定义、封装接口、导出测试集，真实攻击已在新模型上跑通（8/8 成功）。
+> 交付时间线：A 先后发来多批材料。早期 54 张子集与清洗元数据
+> （见 `docs/data_provenance/`）、随后的权重/划分/测试集，最终交付完整数据集
+> （2054 raw → 清洗 2053）、三个 seed 的微调权重与训练代码。B 用标准 torchvision
+> ResNet-18 加载权重（与手写实现 307/307 预测一致），把 A 的 eval 预处理
+> `Resize(255)+CenterCrop(224)` 离线固化到 `data/test/`，据此复现 test_acc
+> **301/307 = 0.9805** 并在完整测试集上跑通真实攻击。
 >
-> 旧基线 test_acc=0.5 的诊断与"发现基线问题→重训→升级"的完整链条保留在
-> `docs/NOTES_test_acc.md` 与 `archive/baseline_0.5/`，不再作为当前结论。
-> C 的防御基线应使用当前 test_acc=1.0 的模型。
+> 历史留痕：早期 54 张子集在 `archive/subset_54/`，0.5 基线在
+> `archive/baseline_0.5/`，诊断链在 `docs/NOTES_test_acc.md`，均非当前结论。
+> C 的防御基线应使用当前 test_acc=0.9805 的模型与 307 张测试集。
 
 ## 4. 常见坑
 

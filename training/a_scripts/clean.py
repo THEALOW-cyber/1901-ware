@@ -1,200 +1,215 @@
-# -*- coding: utf-8 -*-
-"""
-猫狗数据集清洗脚本（单文件整合版）
-
-流程：
-  1. 扫描原始数据，生成快照清单 raw_manifest.csv
-  2. 完整性校验（解码失败 / 损坏文件剔除）
-  3. 去重（md5 完全重复 + pHash 近似重复，含跨类别冲突检测）
-  4. 抽样生成人工复核清单 spotcheck_list.csv
-  5. 读取人工复核结果，应用标签修正（可单独调用 review 子命令）
-  6. 输出最终 clean_index.csv + clean_report.txt
-
-用法：
-  # 步骤1：清洗 + 生成待复核清单
-  python clean.py run --raw-root raw --out-dir output
-
-  # 步骤2：人工复核（逐张看图，回车确认 / 0=cat / 1=dog / s=跳过 / q=退出）
-  python clean.py review --csv output/spotcheck_list.csv
-
-  # 步骤3：应用复核结果，重新生成最终清单
-  python clean.py run --raw-root raw --out-dir output
-
-  # 只裁剪一部分数据快速测试（可选）
-  python clean.py run --raw-root raw --out-dir output --limit 100
-"""
-
+# clean.py
+# 猫狗数据集清洗：完整性校验 -> md5 去重 -> pHash 近似去重 -> 抽样人工复核 -> 应用标签修正
+# 子命令：
+#   run     : 执行清洗流程
+#   review  : 人工复核抽样清单
+# 生产物（--out-dir 下）：
+#   clean_index.csv              最终清单
+#   duplicates_md5.csv           md5 去重被删明细（新增）
+#   duplicates_phash.csv         pHash 近似去重被删明细（新增）
+#   spotcheck_list.csv           抽样复核清单
+#   label_fixes.csv              人工标签修正记录
+#   clean_report.json / .txt     清洗统计报告
 import os
 import sys
+import csv
 import json
-import hashlib
-import random
 import argparse
-from collections import Counter, defaultdict
+import hashlib
+from collections import defaultdict
 
 import pandas as pd
 from PIL import Image
-import imagehash
-from tqdm import tqdm
 
+try:
+    import imagehash
+    HAS_IMAGEHASH = True
+except ImportError:
+    HAS_IMAGEHASH = False
 
-# --------------------------------------------------------------------------- #
-# 配置与工具函数
-# --------------------------------------------------------------------------- #
-DEFAULT_LABEL_MAP = {"cat": 0, "dog": 1}
 IMG_EXTS = {".jpg", ".jpeg", ".png", ".bmp", ".webp"}
 
 
-def iter_images(root):
-    """递归遍历目录下的图片文件"""
-    for dirpath, _, files in os.walk(root):
+# ---------------- 基础工具 ----------------
+
+def is_image(path):
+    return os.path.splitext(path)[1].lower() in IMG_EXTS
+
+
+def scan_images(raw_root):
+    """递归扫描图片，返回排序后的绝对/相对路径列表（排序保证可复现）"""
+    paths = []
+    for root, _, files in os.walk(raw_root):
         for fn in files:
-            if os.path.splitext(fn)[1].lower() in IMG_EXTS:
-                yield os.path.join(dirpath, fn)
+            if is_image(fn):
+                paths.append(os.path.join(root, fn))
+    paths.sort()
+    return paths
+
+
+def infer_label(path):
+    """从路径/文件名推断标签：cat=0, dog=1。推断不出返回 None"""
+    low = path.lower()
+    if "cat" in low:
+        return 0
+    if "dog" in low:
+        return 1
+    return None
 
 
 def file_md5(path, chunk=1 << 20):
     h = hashlib.md5()
     with open(path, "rb") as f:
-        for b in iter(lambda: f.read(chunk), b""):
-            h.update(b)
+        for blk in iter(lambda: f.read(chunk), b""):
+            h.update(blk)
     return h.hexdigest()
 
 
-def infer_label(path, label_map):
-    """按文件名前缀或父目录名推断标签"""
-    name = os.path.basename(path).lower()
-    for k, v in label_map.items():
-        if name.startswith(k.lower()):
-            return v
-    parent = os.path.basename(os.path.dirname(path)).lower()
-    return label_map.get(parent, -1)
+def is_valid_image(path):
+    """完整性校验：能打开、能 verify、能解码"""
+    try:
+        with Image.open(path) as im:
+            im.verify()
+        with Image.open(path) as im:
+            im.convert("RGB").load()
+        return True
+    except Exception:
+        return False
 
 
-# --------------------------------------------------------------------------- #
-# 步骤1：完整性校验
-# --------------------------------------------------------------------------- #
-def step_integrity(records, out_dir):
-    good, bad = [], []
-    for r in tqdm(records, desc="[1/4] 完整性校验"):
-        try:
-            with Image.open(r["path"]) as im:
-                im.verify()                      # 检测截断/损坏
-            with Image.open(r["path"]) as im:
-                mode = im.mode
-                im = im.convert("RGB")            # 统一通道
-                w, h = im.size
-        except Exception as e:
-            bad.append({**r, "reason": f"decode_error:{repr(e)}"})
-            continue
-        r.update({"width": w, "height": h, "orig_mode": mode})
-        good.append(r)
-
-    pd.DataFrame(bad).to_csv(os.path.join(out_dir, "removed_corrupt.csv"), index=False)
-    print(f"[INFO] 损坏/无法解码: {len(bad)} 张")
-    return good
+def progress(i, n, tag):
+    """轻量进度输出，避免依赖 tqdm"""
+    if n == 0:
+        return
+    if i == n or i % max(1, n // 20) == 0:
+        sys.stdout.write(f"\r[{tag}] {i}/{n}")
+        sys.stdout.flush()
+        if i == n:
+            sys.stdout.write("\n")
 
 
-# --------------------------------------------------------------------------- #
-# 步骤2：去重（md5 + pHash）
-# --------------------------------------------------------------------------- #
-def step_dedup(good, phash_threshold, out_dir):
+# ---------------- 去重（写明细日志） ----------------
+
+def dedup_md5(records, out_dir):
+    """md5 完全重复去重。被删明细写入 duplicates_md5.csv"""
+    kept, seen = [], {}
     removed = []
+    n = len(records)
+    for i, r in enumerate(records, 1):
+        h = file_md5(r["path"])
+        if h in seen:
+            removed.append({
+                "removed_path": r["path"],
+                "kept_path": seen[h],
+                "reason": "md5",
+                "md5": h,
+            })
+        else:
+            seen[h] = r["path"]
+            r["md5"] = h
+            kept.append(r)
+        progress(i, n, "md5 去重")
 
-    # 2a. md5 完全重复
-    by_md5 = defaultdict(list)
-    for r in tqdm(good, desc="[2/4] md5 完全重复"):
-        try:
-            r["md5"] = file_md5(r["path"])
-        except Exception as e:
-            removed.append({**r, "reason": f"md5_error:{repr(e)}"})
-            continue
-        by_md5[r["md5"]].append(r)
+    if removed:
+        pd.DataFrame(removed).to_csv(
+            os.path.join(out_dir, "duplicates_md5.csv"), index=False, encoding="utf-8-sig")
+    print(f"[INFO] md5 去重：删除 {len(removed)} 张，剩余 {len(kept)} 张"
+          + (f"，明细 -> duplicates_md5.csv" if removed else ""))
+    return kept, removed
 
-    uniq = []
-    for md5, group in by_md5.items():
-        group.sort(key=lambda x: x["path"])       # 稳定保留第一张
-        uniq.append(group[0])
-        for dup in group[1:]:
-            removed.append({**dup, "dup_of": group[0]["path"], "reason": "md5_exact"})
 
-    print(f"[INFO] md5 去重后剩余: {len(uniq)} 张")
+def dedup_phash(records, out_dir, threshold=5):
+    """pHash 近似重复去重。被删明细写入 duplicates_phash.csv"""
+    if not HAS_IMAGEHASH:
+        print("[WARN] 未安装 imagehash，跳过 pHash 近似去重（pip install imagehash）")
+        return records, []
 
-    # 2b. pHash 近似重复 + 跨类冲突
-    seen = []          # list[(hash, record)]
-    kept = []
-    for r in tqdm(uniq, desc="[2/4] pHash 近似重复"):
+    kept, removed = [], []
+    seen_hashes = []  # [(hash, path)]
+    n = len(records)
+    for i, r in enumerate(records, 1):
         try:
             with Image.open(r["path"]) as im:
-                h = imagehash.phash(im.convert("RGB"))
+                ph = imagehash.phash(im.convert("RGB"))
         except Exception as e:
-            removed.append({**r, "reason": f"hash_error:{repr(e)}"})
-            continue
-        r["phash"] = str(h)
-
-        hit = None
-        for h2, r2 in seen:
-            dist = h - h2
-            if dist <= phash_threshold:
-                hit = (r2, dist)
-                break
-
-        if hit is None:
-            seen.append((h, r))
+            print(f"[WARN] pHash 读取失败，跳过 {r['path']}: {e}")
+            r["phash"] = ""
             kept.append(r)
+            progress(i, n, "pHash 去重")
+            continue
+
+        dup_of, best = None, None
+        for h2, p2 in seen_hashes:
+            d = ph - h2  # 海明距离
+            if best is None or d < best:
+                best, dup_of = d, p2
+        if best is not None and best <= threshold:
+            removed.append({
+                "removed_path": r["path"],
+                "kept_path": dup_of,
+                "reason": "phash",
+                "pHash": str(ph),
+                "hamming_distance": int(best),
+            })
         else:
-            r2, dist = hit
-            reason = "phash_near_dup"
-            if r2["label"] != r["label"]:
-                reason = "CROSS_LABEL_DUP"          # 同图不同标签，需人工确认
-            removed.append({**r, "dup_of": r2["path"], "dist": dist, "reason": reason})
+            seen_hashes.append((ph, r["path"]))
+            r["phash"] = str(ph)
+            kept.append(r)
+        progress(i, n, "pHash 去重")
 
-    pd.DataFrame(removed).to_csv(os.path.join(out_dir, "removed_duplicates.csv"), index=False)
-
-    cross = [x for x in removed if x["reason"] == "CROSS_LABEL_DUP"]
-    if cross:
-        print(f"[WARN] 检测到 {len(cross)} 组跨类别重复，请人工确认标签！")
-        print("       详见 removed_duplicates.csv 中 reason=CROSS_LABEL_DUP 的行")
-
-    return kept
+    if removed:
+        pd.DataFrame(removed).to_csv(
+            os.path.join(out_dir, "duplicates_phash.csv"), index=False, encoding="utf-8-sig")
+    print(f"[INFO] pHash 去重（阈值 {threshold}）：删除 {len(removed)} 张，剩余 {len(kept)} 张"
+          + (f"，明细 -> duplicates_phash.csv" if removed else ""))
+    return kept, removed
 
 
-# --------------------------------------------------------------------------- #
-# 步骤3：抽样
-# --------------------------------------------------------------------------- #
-def step_spotcheck_sample(kept, ratio, seed, out_dir):
-    random.seed(seed)
-    n = max(1, int(len(kept) * ratio))
-    sample = random.sample(kept, min(n, len(kept)))
+# ---------------- 抽样复核 ----------------
 
-    cols = ["path", "label"]
-    df = pd.DataFrame(sample)
-    for c in ["width", "height", "md5", "phash"]:
-        if c in df.columns:
-            df[c] = df[c]
-    df = df[[c for c in cols + ["width", "height", "md5", "phash"] if c in df.columns]]
-    df = df.assign(verified="", correct_label="", note="")
+def make_spotcheck(records, out_dir, ratio, seed=42):
+    """分层抽样生成复核清单，写入 spotcheck_list.csv"""
+    if ratio <= 0 or not records:
+        print("[INFO] 未生成复核清单（ratio=0 或记录为空）")
+        return
+    import random
+    rng = random.Random(seed)
+    by_label = defaultdict(list)
+    for r in records:
+        by_label[r["label"]].append(r)
 
-    out = os.path.join(out_dir, "spotcheck_list.csv")
-    df.to_csv(out, index=False)
-    print(f"[INFO] 已抽样 {len(sample)} 张，请执行 review 子命令人工复核：")
-    print(f"       python clean.py review --csv {out}")
-    return df
+    sampled = []
+    for label, rows in by_label.items():
+        k = max(1, int(round(len(rows) * ratio)))
+        k = min(k, len(rows))
+        sampled += rng.sample(rows, k)
+
+    out = [{
+        "path": r["path"],
+        "label": r["label"],
+        "correct_label": "",   # 留空，人工填
+        "verified": "",        # 留空，review 标记
+    } for r in sampled]
+
+    pd.DataFrame(out).to_csv(
+        os.path.join(out_dir, "spotcheck_list.csv"), index=False, encoding="utf-8-sig")
+    print(f"[INFO] 已抽样 {len(out)} 张，请执行 review 子命令人工复核：\n"
+          f"        python clean.py review --csv {os.path.join(out_dir, 'spotcheck_list.csv')}")
 
 
-# --------------------------------------------------------------------------- #
-# 步骤4：应用人工复核结果
-# --------------------------------------------------------------------------- #
+# ---------------- 应用人工修正 ----------------
+
 def apply_label_fixes(kept, out_dir):
     p = os.path.join(out_dir, "spotcheck_list.csv")
     if not os.path.exists(p):
         return kept, []
 
-    df = pd.read_csv(p, dtype={"correct_label": str, "verified": str}, keep_default_na=False)
+    df = pd.read_csv(p, dtype={"correct_label": str, "verified": str},
+                     keep_default_na=False)
     if "correct_label" not in df.columns:
         return kept, []
 
-    mask = df["correct_label"].notna() & (df["correct_label"].str.strip() != "")
+    mask = df["correct_label"].notna() & (df["correct_label"].astype(str).str.strip() != "")
     fixes = df[mask]
     if len(fixes) == 0:
         print("[INFO] 未发现人工修正项")
@@ -206,7 +221,7 @@ def apply_label_fixes(kept, out_dir):
             new_label = int(float(row["correct_label"]))
         except (ValueError, TypeError):
             continue
-        if new_label != row["label"]:
+        if new_label != int(row["label"]):
             mapping[row["path"]] = new_label
 
     log = []
@@ -215,157 +230,178 @@ def apply_label_fixes(kept, out_dir):
             log.append({"path": r["path"], "old": r["label"], "new": mapping[r["path"]]})
             r["label"] = mapping[r["path"]]
 
-    pd.DataFrame(log).to_csv(os.path.join(out_dir, "label_fixes.csv"), index=False)
+    if log:
+        pd.DataFrame(log).to_csv(
+            os.path.join(out_dir, "label_fixes.csv"), index=False, encoding="utf-8-sig")
     print(f"[INFO] 应用标签修正: {len(log)} 条")
     return kept, log
 
 
-# --------------------------------------------------------------------------- #
-# 报告
-# --------------------------------------------------------------------------- #
-def write_report(kept, out_dir):
-    cnt = Counter(r["label"] for r in kept)
+# ---------------- 报告 ----------------
+
+def write_report(records, n_raw, n_corrupt, n_dup_md5, n_dup_phash, n_fixed, out_dir):
+    counts = defaultdict(int)
+    for r in records:
+        counts[int(r["label"])] += 1
+    total = len(records)
+    c0, c1 = counts.get(0, 0), counts.get(1, 0)
+    balance = (min(c0, c1) / max(c0, c1)) if max(c0, c1) > 0 else 0.0
+
+    report = {
+        "raw_total": n_raw,
+        "removed_corrupt": n_corrupt,
+        "removed_duplicate_md5": n_dup_md5,
+        "removed_duplicate_phash": n_dup_phash,
+        "removed_duplicate_total": n_dup_md5 + n_dup_phash,
+        "label_fixed": n_fixed,
+        "final_total": total,
+        "class_counts": {str(k): v for k, v in counts.items()},
+        "balance_ratio": round(balance, 4),
+    }
+
+    with open(os.path.join(out_dir, "clean_report.json"), "w", encoding="utf-8") as f:
+        json.dump(report, f, ensure_ascii=False, indent=2)
+
     lines = ["=== Clean Report ==="]
-
-    def safe_len(name):
-        p = os.path.join(out_dir, name)
-        if os.path.exists(p):
-            try:
-                return len(pd.read_csv(p))
-            except Exception:
-                return "N/A"
-        return 0
-
-    lines.append(f"removed_corrupt   : {safe_len('removed_corrupt.csv')}")
-    lines.append(f"removed_duplicate : {safe_len('removed_duplicates.csv')}")
-    lines.append(f"label_fixed       : {safe_len('label_fixes.csv')}")
-    lines.append(f"final_total       : {len(kept)}")
-    lines.append(f"class_counts      : {dict(cnt)}")
-    if cnt:
-        lines.append(f"balance_ratio     : {min(cnt.values()) / max(cnt.values()):.4f}")
-
+    lines.append(f"raw_total              : {n_raw}")
+    lines.append(f"removed_corrupt        : {n_corrupt}")
+    lines.append(f"removed_duplicate(md5) : {n_dup_md5}")
+    lines.append(f"removed_duplicate(pHash): {n_dup_phash}")
+    lines.append(f"label_fixed            : {n_fixed}")
+    lines.append(f"final_total            : {total}")
+    lines.append(f"class_counts           : {dict(counts)}")
+    lines.append(f"balance_ratio          : {round(balance, 4)}")
     text = "\n".join(lines)
-    print("\n" + text)
     with open(os.path.join(out_dir, "clean_report.txt"), "w", encoding="utf-8") as f:
-        f.write(text)
+        f.write(text + "\n")
+    print("\n" + text)
+    return report
 
 
-# --------------------------------------------------------------------------- #
-# 子命令：人工复核
-# --------------------------------------------------------------------------- #
-def cmd_review(csv_path):
-    df = pd.read_csv(
-        csv_path,
-        dtype={"correct_label": str, "verified": str},
-        keep_default_na=False,
-    )
+# ---------------- 子命令实现 ----------------
+
+def cmd_run(args):
+    raw_root = args.raw_root
+    out_dir = args.out_dir
+    os.makedirs(out_dir, exist_ok=True)
+
+    print(f"[INFO] 扫描原始目录: {raw_root}")
+    paths = scan_images(raw_root)
+    n_raw = len(paths)
+    print(f"[INFO] 原始文件数: {n_raw}")
+
+    # 1/4 完整性校验
+    records, n_corrupt = [], 0
+    for i, p in enumerate(paths, 1):
+        if is_valid_image(p):
+            label = infer_label(p)
+            if label is None:
+                print(f"[WARN] 无法推断标签，跳过: {p}")
+                continue
+            records.append({"path": p, "label": label})
+        else:
+            n_corrupt += 1
+        progress(i, n_raw, "完整性校验")
+        if i == n_raw:
+            print(f"[INFO] 损坏/无法解码: {n_corrupt} 张")
+
+    # 2/4 md5 完全重复
+    records, rm_md5 = dedup_md5(records, out_dir)
+
+    # 2/4 pHash 近似重复
+    records, rm_phash = dedup_phash(records, out_dir, threshold=args.phash_threshold)
+
+    # 抽样复核清单
+    make_spotcheck(records, out_dir, args.spotcheck_ratio, seed=args.seed)
+
+    # 应用人工修正
+    records, fixes = apply_label_fixes(records, out_dir)
+
+    # 报告
+    write_report(records, n_raw, n_corrupt, len(rm_md5), len(rm_phash), len(fixes), out_dir)
+
+    # 最终清单
+    df = pd.DataFrame(records)
+    cols = [c for c in ["path", "label", "md5", "phash"] if c in df.columns]
+    df[cols].to_csv(os.path.join(out_dir, "clean_index.csv"), index=False, encoding="utf-8-sig")
+    print(f"\n[DONE] 最终清单: {os.path.join(out_dir, 'clean_index.csv')}，共 {len(records)} 条")
+    return 0
+
+
+def cmd_review(args):
+    csv_path = args.csv
+    if not os.path.exists(csv_path):
+        print(f"[ERROR] 文件不存在: {csv_path}")
+        return 1
+
+    df = pd.read_csv(csv_path, dtype={"correct_label": str, "verified": str},
+                     keep_default_na=False)
+    for col in ["correct_label", "verified"]:
+        if col not in df.columns or str(df[col].dtype) != "object":
+            df[col] = ""
+
+    from PIL import Image as _Image
+    n = len(df)
     for i, row in df.iterrows():
-        if str(row.get("verified", "")).strip().lower() in ("1", "y", "yes", "true"):
+        if str(row.get("verified", "")).strip() == "1":
             continue
         path = row["path"]
+        cur = row["label"]
         try:
-            Image.open(path).show()
+            _Image.open(path).show()
         except Exception as e:
-            print(f"[skip] 无法打开 {path}: {e}")
+            print(f"[WARN] 无法打开 {path}: {e}")
             continue
-
-        ans = input(
-            f"[{i}] {os.path.basename(path)} (当前label={row['label']}) "
-            f"回车=正确, 0=cat, 1=dog, s=跳过, q=退出: "
-        ).strip().lower()
-
+        prompt = (f"[{i}] {os.path.basename(path)} (当前label={cur}) "
+                  f"回车=正确, 0=cat, 1=dog, s=跳过, q=退出：")
+        ans = input(prompt).strip()
         if ans == "q":
             break
-        if ans in ("0", "1"):
-            df.at[i, "correct_label"] = ans
-            df.at[i, "verified"] = "1"
-        elif ans == "":
-            df.at[i, "verified"] = "1"
         elif ans == "s":
             continue
+        elif ans == "":
+            df.at[i, "verified"] = "1"
+        elif ans in ("0", "1"):
+            df.at[i, "correct_label"] = ans
+            df.at[i, "verified"] = "1"
+        else:
+            print("  无效输入，已跳过")
+        df.to_csv(csv_path, index=False, encoding="utf-8-sig")
 
-    df.to_csv(csv_path, index=False)
+    df.to_csv(csv_path, index=False, encoding="utf-8-sig")
     print(f"[INFO] 复核结果已保存: {csv_path}")
+    return 0
 
 
-# --------------------------------------------------------------------------- #
-# 主命令
-# --------------------------------------------------------------------------- #
-def cmd_run(args):
-    os.makedirs(args.out_dir, exist_ok=True)
-
-    # 标签映射
-    label_map = {"cat": 0, "dog": 1}
-    if args.label_map:
-        label_map = json.loads(args.label_map)
-
-    # 0. 扫描原始数据 + 快照
-    print(f"[INFO] 扫描原始目录: {args.raw_root}")
-    raw = []
-    for p in iter_images(args.raw_root):
-        raw.append({"path": p, "label": infer_label(p, label_map)})
-    if args.limit:
-        raw = raw[: args.limit]
-
-    n_raw = len(raw)
-    print(f"[INFO] 原始文件数: {n_raw}")
-    if n_raw == 0:
-        print("[ERROR] 未找到任何图片，请检查 --raw-root 路径")
-        return
-
-    pd.DataFrame(raw).to_csv(os.path.join(args.out_dir, "raw_manifest.csv"), index=False)
-
-    # 1. 完整性
-    good = step_integrity(raw, args.out_dir)
-
-    # 2. 去重
-    kept = step_dedup(good, args.phash_threshold, args.out_dir)
-
-    # 3. 抽样
-    step_spotcheck_sample(kept, args.spotcheck_ratio, args.spotcheck_seed, args.out_dir)
-
-    # 4. 应用已有人工复核（第二次运行时生效）
-    kept, fixes = apply_label_fixes(kept, args.out_dir)
-
-    # 5. 输出最终清单
-    final = pd.DataFrame(kept)
-    cols = ["path", "label", "width", "height", "md5", "phash"]
-    final = final[[c for c in cols if c in final.columns]]
-    out_csv = os.path.join(args.out_dir, "clean_index.csv")
-    final.to_csv(out_csv, index=False)
-
-    # 6. 报告
-    write_report(kept, args.out_dir)
-    print(f"\n[DONE] 最终清单: {out_csv}，共 {len(final)} 条")
-
+# ---------------- CLI ----------------
 
 def build_parser():
-    parser = argparse.ArgumentParser(description="猫狗数据集清洗脚本")
-    sub = parser.add_subparsers(dest="cmd", required=True)
+    ap = argparse.ArgumentParser(description="猫狗数据集清洗工具")
+    sub = ap.add_subparsers(dest="cmd")
 
     p_run = sub.add_parser("run", help="执行清洗流程")
-    p_run.add_argument("--raw-root", required=True, help="原始数据目录")
-    p_run.add_argument("--out-dir", default="output", help="输出目录，默认 output")
-    p_run.add_argument("--phash-threshold", type=int, default=5,
-                       help="pHash 汉明距离阈值，<=该值判为近似重复，默认 5")
-    p_run.add_argument("--spotcheck-ratio", type=float, default=0.03,
-                       help="人工抽查比例，默认 0.03")
-    p_run.add_argument("--spotcheck-seed", type=int, default=42, help="抽查抽样种子")
-    p_run.add_argument("--label-map", default=None,
-                       help='标签映射 JSON，如 \'{"cat":0,"dog":1}\'')
-    p_run.add_argument("--limit", type=int, default=None,
-                       help="仅处理前 N 张（调试用）")
+    p_run.add_argument("--raw-root", required=True, help="原始图片目录")
+    p_run.add_argument("--out-dir", default="output", help="输出目录")
+    p_run.add_argument("--spotcheck-ratio", type=float, default=0.0, help="抽样复核比例 0~1")
+    p_run.add_argument("--phash-threshold", type=int, default=5, help="pHash 海明距离阈值")
+    p_run.add_argument("--seed", type=int, default=42, help="抽样随机种子")
     p_run.set_defaults(func=cmd_run)
 
-    p_rev = sub.add_parser("review", help="人工复核")
-    p_rev.add_argument("--csv", default="output/spotcheck_list.csv",
-                       help="复核清单路径")
-    p_rev.set_defaults(func=lambda a: cmd_review(a.csv))
+    p_rev = sub.add_parser("review", help="人工复核抽样清单")
+    p_rev.add_argument("--csv", required=True, help="复核 csv 路径")
+    p_rev.set_defaults(func=cmd_review)
 
-    return parser
+    return ap
+
+
+def main():
+    ap = build_parser()
+    args = ap.parse_args()
+    if not getattr(args, "func", None):
+        ap.print_help()
+        return 1
+    return args.func(args) or 0
 
 
 if __name__ == "__main__":
-    parser = build_parser()
-    args = parser.parse_args()
-    args.func(args)
+    sys.exit(main())

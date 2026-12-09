@@ -1,14 +1,17 @@
 {
   "seed": 42,
-  "pretrained": true,
-  "freeze_backbone": true,
-  "epochs": 50,
-  "bs": 16,
+  "epochs_run": 28,
+  "best_epoch": 20,
+  "best_val_acc": 0.9968,
+  "test_loss": 0.0505,
+  "test_acc": 0.9805,
+  "train_size": 1438,
+  "val_size": 308,
+  "test_size": 307,
+  "batch_size": 64,
   "lr": 0.001,
-  "img_size": 224,
-  "best_val_acc": 1.0,
-  "test_acc": 1.0,
-  "n_train": 38,
-  "n_val": 8,
-  "n_test": 8
+  "freeze_backbone": true,
+  "device": "cuda:0",
+  "torch": "2.11.0+cu128",
+  "elapsed_sec": 268.8
 }

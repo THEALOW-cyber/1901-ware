@@ -117,32 +117,50 @@ def summarize(results: list[dict], is_demo: bool) -> dict:
 
 
 def export_adversarial_bundle(
-    bundle: list[tuple[str, np.ndarray, np.ndarray, int, int]], path: Path
+    bundle: list[tuple[str, np.ndarray, np.ndarray, int, int]],
+    out_dir: Path,
+    chunk_size: int = 60,
 ) -> None:
     """Save ALL successful attacks as raw float32 arrays for part C.
 
     PNGs are uint8-quantised and only a few are kept for display; this bundle
     preserves the exact adversarial images the attack produced, with their
     clean counterparts and labels, so defence evaluation needs no re-run.
+
+    Written as several shards of at most ``chunk_size`` images each so no single
+    file exceeds GitHub's 100 MB limit (60 x 224x224x3 float32 x2 ~= 40 MB).
+    An ``index.json`` lists the shards; scripts/load_adversarial_bundle.py
+    loads them all into memory in one call.
     """
     if not bundle:
         return
     ids = [b[0] for b in bundle]
     clean = np.stack([b[1] for b in bundle]).astype(np.float32)       # (N,H,W,3)
     adv = np.stack([b[2] for b in bundle]).astype(np.float32)         # (N,H,W,3)
-    true_labels = np.asarray([b[3] for b in bundle], dtype=np.int64)
-    target_labels = np.asarray([b[4] for b in bundle], dtype=np.int64)
-    np.savez_compressed(
-        path,
-        ids=np.asarray(ids),
-        clean=clean,
-        adversarial=adv,
-        true_labels=true_labels,
-        target_labels=target_labels,
-        note=np.asarray(
-            "NHWC float32 [0,1]; clean/adversarial aligned row-wise with ids",
-            dtype=object,
-        ),
+    y_true = np.asarray([b[3] for b in bundle], dtype=np.int64)
+    y_target = np.asarray([b[4] for b in bundle], dtype=np.int64)
+
+    out_dir = Path(out_dir)
+    out_dir.mkdir(parents=True, exist_ok=True)
+    # Remove stale shards from a previous (possibly larger) run.
+    for old in out_dir.glob("part_*.npz"):
+        old.unlink()
+
+    shards: list[dict] = []
+    for i, start in enumerate(range(0, len(ids), chunk_size)):
+        end = min(start + chunk_size, len(ids))
+        name = f"part_{i:03d}.npz"
+        np.savez_compressed(
+            out_dir / name,
+            ids=np.asarray(ids[start:end]),
+            clean=clean[start:end],
+            adversarial=adv[start:end],
+            true_labels=y_true[start:end],
+            target_labels=y_target[start:end],
+        )
+        shards.append({"file": name, "start": start, "end": end, "count": end - start})
+    (out_dir / "index.json").write_text(
+        json.dumps({"total": len(ids), "shards": shards}, indent=2), encoding="utf-8"
     )
 
 
@@ -280,7 +298,9 @@ def main() -> None:
             save_image(adversarial, success_dir / f"{name}_adversarial.png")
 
     bundle_path = resolve(out_cfg["adversarial_bundle"])
-    export_adversarial_bundle(adv_bundle, bundle_path)
+    export_adversarial_bundle(
+        adv_bundle, bundle_path, chunk_size=int(out_cfg.get("bundle_chunk_size", 60))
+    )
 
     print(f"\nsummary: {json_path}")
     print(f"results: {csv_path}")

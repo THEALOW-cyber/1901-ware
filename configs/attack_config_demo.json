@@ -28,6 +28,7 @@
     "figures_dir": "report/figures_demo",
     "success_dir": "results_demo/success_cases",
     "max_success_cases": 6,
-    "adversarial_bundle": "results_demo/adversarial_examples.npz"
+    "adversarial_bundle": "results_demo/adversarial_bundle",
+    "bundle_chunk_size": 60
   }
 }

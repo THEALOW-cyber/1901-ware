@@ -1,0 +1,14 @@
+{
+  "seed": 42,
+  "pretrained": true,
+  "freeze_backbone": true,
+  "epochs": 50,
+  "bs": 16,
+  "lr": 0.001,
+  "img_size": 224,
+  "best_val_acc": 1.0,
+  "test_acc": 1.0,
+  "n_train": 38,
+  "n_val": 8,
+  "n_test": 8
+}

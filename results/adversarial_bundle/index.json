@@ -1,0 +1,47 @@
+{
+  "total": 301,
+  "shards": [
+    {
+      "file": "part_000.npz",
+      "start": 0,
+      "end": 60,
+      "count": 60,
+      "size_mb": 40.0
+    },
+    {
+      "file": "part_001.npz",
+      "start": 60,
+      "end": 120,
+      "count": 60,
+      "size_mb": 39.7
+    },
+    {
+      "file": "part_002.npz",
+      "start": 120,
+      "end": 180,
+      "count": 60,
+      "size_mb": 39.5
+    },
+    {
+      "file": "part_003.npz",
+      "start": 180,
+      "end": 240,
+      "count": 60,
+      "size_mb": 38.6
+    },
+    {
+      "file": "part_004.npz",
+      "start": 240,
+      "end": 300,
+      "count": 60,
+      "size_mb": 38.5
+    },
+    {
+      "file": "part_005.npz",
+      "start": 300,
+      "end": 301,
+      "count": 1,
+      "size_mb": 0.6
+    }
+  ]
+}

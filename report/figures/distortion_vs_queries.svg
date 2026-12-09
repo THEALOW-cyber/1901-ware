@@ -2,31 +2,617 @@
 <rect width="100%" height="100%" fill="#ffffff"/>
 <text x="24" y="34" font-family="sans-serif" font-size="17" font-weight="600" fill="#1f2933">Distortion vs. query budget (successful attacks)</text>
 <line x1="66" y1="60.0" x2="736" y2="60.0" stroke="#e4e7eb" stroke-width="1"/>
-<text x="58" y="64.0" text-anchor="end" font-family="sans-serif" font-size="11" fill="#7b8794">0.200</text>
+<text x="58" y="64.0" text-anchor="end" font-family="sans-serif" font-size="11" fill="#7b8794">0.300</text>
 <line x1="66" y1="138.5" x2="736" y2="138.5" stroke="#e4e7eb" stroke-width="1"/>
-<text x="58" y="142.5" text-anchor="end" font-family="sans-serif" font-size="11" fill="#7b8794">0.150</text>
+<text x="58" y="142.5" text-anchor="end" font-family="sans-serif" font-size="11" fill="#7b8794">0.225</text>
 <line x1="66" y1="217.0" x2="736" y2="217.0" stroke="#e4e7eb" stroke-width="1"/>
-<text x="58" y="221.0" text-anchor="end" font-family="sans-serif" font-size="11" fill="#7b8794">0.100</text>
+<text x="58" y="221.0" text-anchor="end" font-family="sans-serif" font-size="11" fill="#7b8794">0.150</text>
 <line x1="66" y1="295.5" x2="736" y2="295.5" stroke="#e4e7eb" stroke-width="1"/>
-<text x="58" y="299.5" text-anchor="end" font-family="sans-serif" font-size="11" fill="#7b8794">0.050</text>
+<text x="58" y="299.5" text-anchor="end" font-family="sans-serif" font-size="11" fill="#7b8794">0.075</text>
 <line x1="66" y1="374.0" x2="736" y2="374.0" stroke="#e4e7eb" stroke-width="1"/>
 <text x="58" y="378.0" text-anchor="end" font-family="sans-serif" font-size="11" fill="#7b8794">0.000</text>
-<circle cx="736.0" cy="131.1" r="6" fill="#c0392b" fill-opacity="0.8"><title>dog_00: 1000 queries, L2=0.1547</title></circle>
-<text x="745.0" y="123.1" font-family="sans-serif" font-size="9" fill="#52606d">dog_00</text>
-<circle cx="736.0" cy="260.3" r="6" fill="#c0392b" fill-opacity="0.8"><title>dog_01: 1000 queries, L2=0.0724</title></circle>
-<text x="745.0" y="252.3" font-family="sans-serif" font-size="9" fill="#52606d">dog_01</text>
-<circle cx="736.0" cy="92.4" r="6" fill="#c0392b" fill-opacity="0.8"><title>dog_02: 1000 queries, L2=0.1794</title></circle>
-<text x="745.0" y="84.4" font-family="sans-serif" font-size="9" fill="#52606d">dog_02</text>
-<circle cx="92.8" cy="300.6" r="6" fill="#c0392b" fill-opacity="0.8"><title>dog_03: 40 queries, L2=0.0467</title></circle>
-<text x="101.8" y="292.6" font-family="sans-serif" font-size="9" fill="#52606d">dog_03</text>
-<circle cx="736.0" cy="250.8" r="6" fill="#c0392b" fill-opacity="0.8"><title>cat_04: 1000 queries, L2=0.0785</title></circle>
-<text x="745.0" y="242.8" font-family="sans-serif" font-size="9" fill="#52606d">cat_04</text>
-<circle cx="736.0" cy="154.0" r="6" fill="#c0392b" fill-opacity="0.8"><title>cat_05: 1000 queries, L2=0.1401</title></circle>
-<text x="745.0" y="146.0" font-family="sans-serif" font-size="9" fill="#52606d">cat_05</text>
-<circle cx="736.0" cy="283.7" r="6" fill="#c0392b" fill-opacity="0.8"><title>cat_06: 1000 queries, L2=0.0575</title></circle>
-<text x="745.0" y="275.7" font-family="sans-serif" font-size="9" fill="#52606d">cat_06</text>
-<circle cx="73.4" cy="305.2" r="6" fill="#c0392b" fill-opacity="0.8"><title>cat_07: 11 queries, L2=0.0438</title></circle>
-<text x="82.4" y="297.2" font-family="sans-serif" font-size="9" fill="#52606d">cat_07</text>
+<circle cx="736.0" cy="184.0" r="6" fill="#c0392b" fill-opacity="0.8"><title>dog.1: 1000 queries, L2=0.1815</title></circle>
+<text x="745.0" y="176.0" font-family="sans-serif" font-size="9" fill="#52606d">dog.1</text>
+<circle cx="736.0" cy="156.8" r="6" fill="#c0392b" fill-opacity="0.8"><title>dog.104: 1000 queries, L2=0.2075</title></circle>
+<text x="745.0" y="148.8" font-family="sans-serif" font-size="9" fill="#52606d">dog.104</text>
+<circle cx="736.0" cy="297.9" r="6" fill="#c0392b" fill-opacity="0.8"><title>dog.106: 1000 queries, L2=0.0728</title></circle>
+<text x="745.0" y="289.9" font-family="sans-serif" font-size="9" fill="#52606d">dog.106</text>
+<circle cx="736.0" cy="169.3" r="6" fill="#c0392b" fill-opacity="0.8"><title>dog.133: 1000 queries, L2=0.1956</title></circle>
+<text x="745.0" y="161.3" font-family="sans-serif" font-size="9" fill="#52606d">dog.133</text>
+<circle cx="736.0" cy="301.2" r="6" fill="#c0392b" fill-opacity="0.8"><title>dog.138: 1000 queries, L2=0.0695</title></circle>
+<text x="745.0" y="293.2" font-family="sans-serif" font-size="9" fill="#52606d">dog.138</text>
+<circle cx="736.0" cy="252.9" r="6" fill="#c0392b" fill-opacity="0.8"><title>dog.139: 1000 queries, L2=0.1157</title></circle>
+<text x="745.0" y="244.9" font-family="sans-serif" font-size="9" fill="#52606d">dog.139</text>
+<circle cx="736.0" cy="188.7" r="6" fill="#c0392b" fill-opacity="0.8"><title>dog.191: 1000 queries, L2=0.1770</title></circle>
+<text x="745.0" y="180.7" font-family="sans-serif" font-size="9" fill="#52606d">dog.191</text>
+<circle cx="736.0" cy="248.3" r="6" fill="#c0392b" fill-opacity="0.8"><title>dog.193: 1000 queries, L2=0.1201</title></circle>
+<text x="745.0" y="240.3" font-family="sans-serif" font-size="9" fill="#52606d">dog.193</text>
+<circle cx="736.0" cy="277.5" r="6" fill="#c0392b" fill-opacity="0.8"><title>dog.194: 1000 queries, L2=0.0922</title></circle>
+<text x="745.0" y="269.5" font-family="sans-serif" font-size="9" fill="#52606d">dog.194</text>
+<circle cx="736.0" cy="286.4" r="6" fill="#c0392b" fill-opacity="0.8"><title>dog.218: 1000 queries, L2=0.0837</title></circle>
+<text x="745.0" y="278.4" font-family="sans-serif" font-size="9" fill="#52606d">dog.218</text>
+<circle cx="736.0" cy="206.8" r="6" fill="#c0392b" fill-opacity="0.8"><title>dog.221: 1000 queries, L2=0.1597</title></circle>
+<text x="745.0" y="198.8" font-family="sans-serif" font-size="9" fill="#52606d">dog.221</text>
+<circle cx="736.0" cy="148.6" r="6" fill="#c0392b" fill-opacity="0.8"><title>dog.223: 1000 queries, L2=0.2154</title></circle>
+<text x="745.0" y="140.6" font-family="sans-serif" font-size="9" fill="#52606d">dog.223</text>
+<circle cx="736.0" cy="257.7" r="6" fill="#c0392b" fill-opacity="0.8"><title>dog.226: 1000 queries, L2=0.1111</title></circle>
+<text x="745.0" y="249.7" font-family="sans-serif" font-size="9" fill="#52606d">dog.226</text>
+<circle cx="736.0" cy="227.7" r="6" fill="#c0392b" fill-opacity="0.8"><title>dog.228: 1000 queries, L2=0.1398</title></circle>
+<text x="745.0" y="219.7" font-family="sans-serif" font-size="9" fill="#52606d">dog.228</text>
+<circle cx="736.0" cy="256.9" r="6" fill="#c0392b" fill-opacity="0.8"><title>dog.233: 1000 queries, L2=0.1119</title></circle>
+<text x="745.0" y="248.9" font-family="sans-serif" font-size="9" fill="#52606d">dog.233</text>
+<circle cx="736.0" cy="164.7" r="6" fill="#c0392b" fill-opacity="0.8"><title>dog.234: 1000 queries, L2=0.2000</title></circle>
+<text x="745.0" y="156.7" font-family="sans-serif" font-size="9" fill="#52606d">dog.234</text>
+<circle cx="736.0" cy="91.4" r="6" fill="#c0392b" fill-opacity="0.8"><title>dog.238: 1000 queries, L2=0.2700</title></circle>
+<text x="745.0" y="83.4" font-family="sans-serif" font-size="9" fill="#52606d">dog.238</text>
+<circle cx="736.0" cy="242.0" r="6" fill="#c0392b" fill-opacity="0.8"><title>dog.242: 1000 queries, L2=0.1262</title></circle>
+<text x="745.0" y="234.0" font-family="sans-serif" font-size="9" fill="#52606d">dog.242</text>
+<circle cx="736.0" cy="145.3" r="6" fill="#c0392b" fill-opacity="0.8"><title>dog.243: 1000 queries, L2=0.2185</title></circle>
+<text x="745.0" y="137.3" font-family="sans-serif" font-size="9" fill="#52606d">dog.243</text>
+<circle cx="736.0" cy="170.6" r="6" fill="#c0392b" fill-opacity="0.8"><title>dog.245: 1000 queries, L2=0.1943</title></circle>
+<text x="745.0" y="162.6" font-family="sans-serif" font-size="9" fill="#52606d">dog.245</text>
+<circle cx="736.0" cy="144.6" r="6" fill="#c0392b" fill-opacity="0.8"><title>dog.246: 1000 queries, L2=0.2192</title></circle>
+<text x="745.0" y="136.6" font-family="sans-serif" font-size="9" fill="#52606d">dog.246</text>
+<circle cx="736.0" cy="218.6" r="6" fill="#c0392b" fill-opacity="0.8"><title>dog.247: 1000 queries, L2=0.1485</title></circle>
+<text x="745.0" y="210.6" font-family="sans-serif" font-size="9" fill="#52606d">dog.247</text>
+<circle cx="413.7" cy="325.1" r="6" fill="#c0392b" fill-opacity="0.8"><title>dog.254: 519 queries, L2=0.0467</title></circle>
+<text x="422.7" y="317.1" font-family="sans-serif" font-size="9" fill="#52606d">dog.254</text>
+<circle cx="736.0" cy="160.9" r="6" fill="#c0392b" fill-opacity="0.8"><title>dog.258: 1000 queries, L2=0.2036</title></circle>
+<text x="745.0" y="152.9" font-family="sans-serif" font-size="9" fill="#52606d">dog.258</text>
+<circle cx="736.0" cy="282.5" r="6" fill="#c0392b" fill-opacity="0.8"><title>dog.26: 1000 queries, L2=0.0874</title></circle>
+<text x="745.0" y="274.5" font-family="sans-serif" font-size="9" fill="#52606d">dog.26</text>
+<circle cx="736.0" cy="90.9" r="6" fill="#c0392b" fill-opacity="0.8"><title>dog.261: 1000 queries, L2=0.2705</title></circle>
+<text x="745.0" y="82.9" font-family="sans-serif" font-size="9" fill="#52606d">dog.261</text>
+<circle cx="736.0" cy="245.0" r="6" fill="#c0392b" fill-opacity="0.8"><title>dog.262: 1000 queries, L2=0.1233</title></circle>
+<text x="745.0" y="237.0" font-family="sans-serif" font-size="9" fill="#52606d">dog.262</text>
+<circle cx="736.0" cy="201.4" r="6" fill="#c0392b" fill-opacity="0.8"><title>dog.266: 1000 queries, L2=0.1649</title></circle>
+<text x="745.0" y="193.4" font-family="sans-serif" font-size="9" fill="#52606d">dog.266</text>
+<circle cx="736.0" cy="295.1" r="6" fill="#c0392b" fill-opacity="0.8"><title>dog.274: 1000 queries, L2=0.0754</title></circle>
+<text x="745.0" y="287.1" font-family="sans-serif" font-size="9" fill="#52606d">dog.274</text>
+<circle cx="736.0" cy="240.6" r="6" fill="#c0392b" fill-opacity="0.8"><title>dog.276: 1000 queries, L2=0.1275</title></circle>
+<text x="745.0" y="232.6" font-family="sans-serif" font-size="9" fill="#52606d">dog.276</text>
+<circle cx="736.0" cy="123.9" r="6" fill="#c0392b" fill-opacity="0.8"><title>dog.278: 1000 queries, L2=0.2389</title></circle>
+<text x="745.0" y="115.9" font-family="sans-serif" font-size="9" fill="#52606d">dog.278</text>
+<circle cx="736.0" cy="165.4" r="6" fill="#c0392b" fill-opacity="0.8"><title>dog.283: 1000 queries, L2=0.1993</title></circle>
+<text x="745.0" y="157.4" font-family="sans-serif" font-size="9" fill="#52606d">dog.283</text>
+<circle cx="736.0" cy="210.6" r="6" fill="#c0392b" fill-opacity="0.8"><title>dog.287: 1000 queries, L2=0.1561</title></circle>
+<text x="745.0" y="202.6" font-family="sans-serif" font-size="9" fill="#52606d">dog.287</text>
+<circle cx="736.0" cy="180.0" r="6" fill="#c0392b" fill-opacity="0.8"><title>dog.288: 1000 queries, L2=0.1853</title></circle>
+<text x="745.0" y="172.0" font-family="sans-serif" font-size="9" fill="#52606d">dog.288</text>
+<circle cx="736.0" cy="125.8" r="6" fill="#c0392b" fill-opacity="0.8"><title>dog.301: 1000 queries, L2=0.2371</title></circle>
+<text x="745.0" y="117.8" font-family="sans-serif" font-size="9" fill="#52606d">dog.301</text>
+<circle cx="736.0" cy="152.4" r="6" fill="#c0392b" fill-opacity="0.8"><title>dog.303: 1000 queries, L2=0.2117</title></circle>
+<text x="745.0" y="144.4" font-family="sans-serif" font-size="9" fill="#52606d">dog.303</text>
+<circle cx="736.0" cy="132.2" r="6" fill="#c0392b" fill-opacity="0.8"><title>dog.307: 1000 queries, L2=0.2310</title></circle>
+<text x="745.0" y="124.2" font-family="sans-serif" font-size="9" fill="#52606d">dog.307</text>
+<circle cx="736.0" cy="297.1" r="6" fill="#c0392b" fill-opacity="0.8"><title>dog.317: 1000 queries, L2=0.0735</title></circle>
+<text x="745.0" y="289.1" font-family="sans-serif" font-size="9" fill="#52606d">dog.317</text>
+<circle cx="736.0" cy="218.0" r="6" fill="#c0392b" fill-opacity="0.8"><title>dog.322: 1000 queries, L2=0.1491</title></circle>
+<text x="745.0" y="210.0" font-family="sans-serif" font-size="9" fill="#52606d">dog.322</text>
+<circle cx="736.0" cy="171.6" r="6" fill="#c0392b" fill-opacity="0.8"><title>dog.325: 1000 queries, L2=0.1933</title></circle>
+<text x="745.0" y="163.6" font-family="sans-serif" font-size="9" fill="#52606d">dog.325</text>
+<circle cx="736.0" cy="246.0" r="6" fill="#c0392b" fill-opacity="0.8"><title>dog.326: 1000 queries, L2=0.1222</title></circle>
+<text x="745.0" y="238.0" font-family="sans-serif" font-size="9" fill="#52606d">dog.326</text>
+<circle cx="736.0" cy="153.8" r="6" fill="#c0392b" fill-opacity="0.8"><title>dog.328: 1000 queries, L2=0.2104</title></circle>
+<text x="745.0" y="145.8" font-family="sans-serif" font-size="9" fill="#52606d">dog.328</text>
+<circle cx="736.0" cy="161.7" r="6" fill="#c0392b" fill-opacity="0.8"><title>dog.329: 1000 queries, L2=0.2028</title></circle>
+<text x="745.0" y="153.7" font-family="sans-serif" font-size="9" fill="#52606d">dog.329</text>
+<circle cx="736.0" cy="191.8" r="6" fill="#c0392b" fill-opacity="0.8"><title>dog.34: 1000 queries, L2=0.1741</title></circle>
+<text x="745.0" y="183.8" font-family="sans-serif" font-size="9" fill="#52606d">dog.34</text>
+<circle cx="736.0" cy="181.2" r="6" fill="#c0392b" fill-opacity="0.8"><title>dog.344: 1000 queries, L2=0.1842</title></circle>
+<text x="745.0" y="173.2" font-family="sans-serif" font-size="9" fill="#52606d">dog.344</text>
+<circle cx="736.0" cy="219.9" r="6" fill="#c0392b" fill-opacity="0.8"><title>dog.346: 1000 queries, L2=0.1472</title></circle>
+<text x="745.0" y="211.9" font-family="sans-serif" font-size="9" fill="#52606d">dog.346</text>
+<circle cx="736.0" cy="265.5" r="6" fill="#c0392b" fill-opacity="0.8"><title>dog.355: 1000 queries, L2=0.1036</title></circle>
+<text x="745.0" y="257.5" font-family="sans-serif" font-size="9" fill="#52606d">dog.355</text>
+<circle cx="736.0" cy="166.8" r="6" fill="#c0392b" fill-opacity="0.8"><title>dog.363: 1000 queries, L2=0.1980</title></circle>
+<text x="745.0" y="158.8" font-family="sans-serif" font-size="9" fill="#52606d">dog.363</text>
+<circle cx="736.0" cy="313.2" r="6" fill="#c0392b" fill-opacity="0.8"><title>dog.368: 1000 queries, L2=0.0581</title></circle>
+<text x="745.0" y="305.2" font-family="sans-serif" font-size="9" fill="#52606d">dog.368</text>
+<circle cx="736.0" cy="209.8" r="6" fill="#c0392b" fill-opacity="0.8"><title>dog.37: 1000 queries, L2=0.1568</title></circle>
+<text x="745.0" y="201.8" font-family="sans-serif" font-size="9" fill="#52606d">dog.37</text>
+<circle cx="736.0" cy="189.3" r="6" fill="#c0392b" fill-opacity="0.8"><title>dog.376: 1000 queries, L2=0.1765</title></circle>
+<text x="745.0" y="181.3" font-family="sans-serif" font-size="9" fill="#52606d">dog.376</text>
+<circle cx="736.0" cy="122.7" r="6" fill="#c0392b" fill-opacity="0.8"><title>dog.38: 1000 queries, L2=0.2401</title></circle>
+<text x="745.0" y="114.7" font-family="sans-serif" font-size="9" fill="#52606d">dog.38</text>
+<circle cx="736.0" cy="173.2" r="6" fill="#c0392b" fill-opacity="0.8"><title>dog.384: 1000 queries, L2=0.1919</title></circle>
+<text x="745.0" y="165.2" font-family="sans-serif" font-size="9" fill="#52606d">dog.384</text>
+<circle cx="736.0" cy="286.7" r="6" fill="#c0392b" fill-opacity="0.8"><title>dog.389: 1000 queries, L2=0.0834</title></circle>
+<text x="745.0" y="278.7" font-family="sans-serif" font-size="9" fill="#52606d">dog.389</text>
+<circle cx="736.0" cy="219.6" r="6" fill="#c0392b" fill-opacity="0.8"><title>dog.396: 1000 queries, L2=0.1475</title></circle>
+<text x="745.0" y="211.6" font-family="sans-serif" font-size="9" fill="#52606d">dog.396</text>
+<circle cx="736.0" cy="112.5" r="6" fill="#c0392b" fill-opacity="0.8"><title>dog.4: 1000 queries, L2=0.2498</title></circle>
+<text x="745.0" y="104.5" font-family="sans-serif" font-size="9" fill="#52606d">dog.4</text>
+<circle cx="736.0" cy="101.0" r="6" fill="#c0392b" fill-opacity="0.8"><title>dog.4003: 1000 queries, L2=0.2608</title></circle>
+<text x="745.0" y="93.0" font-family="sans-serif" font-size="9" fill="#52606d">dog.4003</text>
+<circle cx="736.0" cy="180.0" r="6" fill="#c0392b" fill-opacity="0.8"><title>dog.4009: 1000 queries, L2=0.1853</title></circle>
+<text x="745.0" y="172.0" font-family="sans-serif" font-size="9" fill="#52606d">dog.4009</text>
+<circle cx="736.0" cy="205.4" r="6" fill="#c0392b" fill-opacity="0.8"><title>dog.401: 1000 queries, L2=0.1610</title></circle>
+<text x="745.0" y="197.4" font-family="sans-serif" font-size="9" fill="#52606d">dog.401</text>
+<circle cx="736.0" cy="189.8" r="6" fill="#c0392b" fill-opacity="0.8"><title>dog.4016: 1000 queries, L2=0.1760</title></circle>
+<text x="745.0" y="181.8" font-family="sans-serif" font-size="9" fill="#52606d">dog.4016</text>
+<circle cx="736.0" cy="273.4" r="6" fill="#c0392b" fill-opacity="0.8"><title>dog.4020: 1000 queries, L2=0.0961</title></circle>
+<text x="745.0" y="265.4" font-family="sans-serif" font-size="9" fill="#52606d">dog.4020</text>
+<circle cx="736.0" cy="104.3" r="6" fill="#c0392b" fill-opacity="0.8"><title>dog.4025: 1000 queries, L2=0.2576</title></circle>
+<text x="745.0" y="96.3" font-family="sans-serif" font-size="9" fill="#52606d">dog.4025</text>
+<circle cx="736.0" cy="211.9" r="6" fill="#c0392b" fill-opacity="0.8"><title>dog.403: 1000 queries, L2=0.1549</title></circle>
+<text x="745.0" y="203.9" font-family="sans-serif" font-size="9" fill="#52606d">dog.403</text>
+<circle cx="736.0" cy="243.0" r="6" fill="#c0392b" fill-opacity="0.8"><title>dog.409: 1000 queries, L2=0.1252</title></circle>
+<text x="745.0" y="235.0" font-family="sans-serif" font-size="9" fill="#52606d">dog.409</text>
+<circle cx="736.0" cy="168.6" r="6" fill="#c0392b" fill-opacity="0.8"><title>dog.422: 1000 queries, L2=0.1962</title></circle>
+<text x="745.0" y="160.6" font-family="sans-serif" font-size="9" fill="#52606d">dog.422</text>
+<circle cx="736.0" cy="158.6" r="6" fill="#c0392b" fill-opacity="0.8"><title>dog.423: 1000 queries, L2=0.2058</title></circle>
+<text x="745.0" y="150.6" font-family="sans-serif" font-size="9" fill="#52606d">dog.423</text>
+<circle cx="736.0" cy="205.1" r="6" fill="#c0392b" fill-opacity="0.8"><title>dog.424: 1000 queries, L2=0.1614</title></circle>
+<text x="745.0" y="197.1" font-family="sans-serif" font-size="9" fill="#52606d">dog.424</text>
+<circle cx="736.0" cy="235.7" r="6" fill="#c0392b" fill-opacity="0.8"><title>dog.425: 1000 queries, L2=0.1322</title></circle>
+<text x="745.0" y="227.7" font-family="sans-serif" font-size="9" fill="#52606d">dog.425</text>
+<circle cx="736.0" cy="151.3" r="6" fill="#c0392b" fill-opacity="0.8"><title>dog.437: 1000 queries, L2=0.2128</title></circle>
+<text x="745.0" y="143.3" font-family="sans-serif" font-size="9" fill="#52606d">dog.437</text>
+<circle cx="736.0" cy="213.0" r="6" fill="#c0392b" fill-opacity="0.8"><title>dog.438: 1000 queries, L2=0.1538</title></circle>
+<text x="745.0" y="205.0" font-family="sans-serif" font-size="9" fill="#52606d">dog.438</text>
+<circle cx="736.0" cy="203.7" r="6" fill="#c0392b" fill-opacity="0.8"><title>dog.439: 1000 queries, L2=0.1627</title></circle>
+<text x="745.0" y="195.7" font-family="sans-serif" font-size="9" fill="#52606d">dog.439</text>
+<circle cx="736.0" cy="137.5" r="6" fill="#c0392b" fill-opacity="0.8"><title>dog.444: 1000 queries, L2=0.2260</title></circle>
+<text x="745.0" y="129.5" font-family="sans-serif" font-size="9" fill="#52606d">dog.444</text>
+<circle cx="736.0" cy="257.6" r="6" fill="#c0392b" fill-opacity="0.8"><title>dog.446: 1000 queries, L2=0.1112</title></circle>
+<text x="745.0" y="249.6" font-family="sans-serif" font-size="9" fill="#52606d">dog.446</text>
+<circle cx="736.0" cy="181.3" r="6" fill="#c0392b" fill-opacity="0.8"><title>dog.449: 1000 queries, L2=0.1841</title></circle>
+<text x="745.0" y="173.3" font-family="sans-serif" font-size="9" fill="#52606d">dog.449</text>
+<circle cx="736.0" cy="200.8" r="6" fill="#c0392b" fill-opacity="0.8"><title>dog.450: 1000 queries, L2=0.1654</title></circle>
+<text x="745.0" y="192.8" font-family="sans-serif" font-size="9" fill="#52606d">dog.450</text>
+<circle cx="736.0" cy="143.1" r="6" fill="#c0392b" fill-opacity="0.8"><title>dog.459: 1000 queries, L2=0.2206</title></circle>
+<text x="745.0" y="135.1" font-family="sans-serif" font-size="9" fill="#52606d">dog.459</text>
+<circle cx="736.0" cy="293.1" r="6" fill="#c0392b" fill-opacity="0.8"><title>dog.462: 1000 queries, L2=0.0773</title></circle>
+<text x="745.0" y="285.1" font-family="sans-serif" font-size="9" fill="#52606d">dog.462</text>
+<circle cx="736.0" cy="208.6" r="6" fill="#c0392b" fill-opacity="0.8"><title>dog.463: 1000 queries, L2=0.1580</title></circle>
+<text x="745.0" y="200.6" font-family="sans-serif" font-size="9" fill="#52606d">dog.463</text>
+<circle cx="736.0" cy="235.5" r="6" fill="#c0392b" fill-opacity="0.8"><title>dog.476: 1000 queries, L2=0.1323</title></circle>
+<text x="745.0" y="227.5" font-family="sans-serif" font-size="9" fill="#52606d">dog.476</text>
+<circle cx="736.0" cy="196.0" r="6" fill="#c0392b" fill-opacity="0.8"><title>dog.479: 1000 queries, L2=0.1700</title></circle>
+<text x="745.0" y="188.0" font-family="sans-serif" font-size="9" fill="#52606d">dog.479</text>
+<circle cx="736.0" cy="300.4" r="6" fill="#c0392b" fill-opacity="0.8"><title>dog.50: 1000 queries, L2=0.0703</title></circle>
+<text x="745.0" y="292.4" font-family="sans-serif" font-size="9" fill="#52606d">dog.50</text>
+<circle cx="736.0" cy="224.9" r="6" fill="#c0392b" fill-opacity="0.8"><title>dog.512: 1000 queries, L2=0.1425</title></circle>
+<text x="745.0" y="216.9" font-family="sans-serif" font-size="9" fill="#52606d">dog.512</text>
+<circle cx="190.6" cy="331.7" r="6" fill="#c0392b" fill-opacity="0.8"><title>dog.513: 186 queries, L2=0.0404</title></circle>
+<text x="199.6" y="323.7" font-family="sans-serif" font-size="9" fill="#52606d">dog.513</text>
+<circle cx="736.0" cy="234.0" r="6" fill="#c0392b" fill-opacity="0.8"><title>dog.52: 1000 queries, L2=0.1338</title></circle>
+<text x="745.0" y="226.0" font-family="sans-serif" font-size="9" fill="#52606d">dog.52</text>
+<circle cx="736.0" cy="123.3" r="6" fill="#c0392b" fill-opacity="0.8"><title>dog.532: 1000 queries, L2=0.2396</title></circle>
+<text x="745.0" y="115.3" font-family="sans-serif" font-size="9" fill="#52606d">dog.532</text>
+<circle cx="73.4" cy="328.1" r="6" fill="#c0392b" fill-opacity="0.8"><title>dog.533: 11 queries, L2=0.0438</title></circle>
+<text x="82.4" y="320.1" font-family="sans-serif" font-size="9" fill="#52606d">dog.533</text>
+<circle cx="736.0" cy="293.8" r="6" fill="#c0392b" fill-opacity="0.8"><title>dog.542: 1000 queries, L2=0.0766</title></circle>
+<text x="745.0" y="285.8" font-family="sans-serif" font-size="9" fill="#52606d">dog.542</text>
+<circle cx="736.0" cy="271.7" r="6" fill="#c0392b" fill-opacity="0.8"><title>dog.545: 1000 queries, L2=0.0977</title></circle>
+<text x="745.0" y="263.7" font-family="sans-serif" font-size="9" fill="#52606d">dog.545</text>
+<circle cx="736.0" cy="289.8" r="6" fill="#c0392b" fill-opacity="0.8"><title>dog.547: 1000 queries, L2=0.0804</title></circle>
+<text x="745.0" y="281.8" font-family="sans-serif" font-size="9" fill="#52606d">dog.547</text>
+<circle cx="736.0" cy="290.8" r="6" fill="#c0392b" fill-opacity="0.8"><title>dog.556: 1000 queries, L2=0.0795</title></circle>
+<text x="745.0" y="282.8" font-family="sans-serif" font-size="9" fill="#52606d">dog.556</text>
+<circle cx="736.0" cy="305.5" r="6" fill="#c0392b" fill-opacity="0.8"><title>dog.558: 1000 queries, L2=0.0654</title></circle>
+<text x="745.0" y="297.5" font-family="sans-serif" font-size="9" fill="#52606d">dog.558</text>
+<circle cx="736.0" cy="271.1" r="6" fill="#c0392b" fill-opacity="0.8"><title>dog.571: 1000 queries, L2=0.0983</title></circle>
+<text x="745.0" y="263.1" font-family="sans-serif" font-size="9" fill="#52606d">dog.571</text>
+<circle cx="736.0" cy="129.1" r="6" fill="#c0392b" fill-opacity="0.8"><title>dog.58: 1000 queries, L2=0.2340</title></circle>
+<text x="745.0" y="121.1" font-family="sans-serif" font-size="9" fill="#52606d">dog.58</text>
+<circle cx="736.0" cy="177.1" r="6" fill="#c0392b" fill-opacity="0.8"><title>dog.583: 1000 queries, L2=0.1881</title></circle>
+<text x="745.0" y="169.1" font-family="sans-serif" font-size="9" fill="#52606d">dog.583</text>
+<circle cx="736.0" cy="163.1" r="6" fill="#c0392b" fill-opacity="0.8"><title>dog.6: 1000 queries, L2=0.2015</title></circle>
+<text x="745.0" y="155.1" font-family="sans-serif" font-size="9" fill="#52606d">dog.6</text>
+<circle cx="736.0" cy="74.1" r="6" fill="#c0392b" fill-opacity="0.8"><title>dog.604: 1000 queries, L2=0.2866</title></circle>
+<text x="745.0" y="66.1" font-family="sans-serif" font-size="9" fill="#52606d">dog.604</text>
+<circle cx="736.0" cy="252.3" r="6" fill="#c0392b" fill-opacity="0.8"><title>dog.612: 1000 queries, L2=0.1163</title></circle>
+<text x="745.0" y="244.3" font-family="sans-serif" font-size="9" fill="#52606d">dog.612</text>
+<circle cx="736.0" cy="217.7" r="6" fill="#c0392b" fill-opacity="0.8"><title>dog.632: 1000 queries, L2=0.1493</title></circle>
+<text x="745.0" y="209.7" font-family="sans-serif" font-size="9" fill="#52606d">dog.632</text>
+<circle cx="736.0" cy="185.3" r="6" fill="#c0392b" fill-opacity="0.8"><title>dog.635: 1000 queries, L2=0.1803</title></circle>
+<text x="745.0" y="177.3" font-family="sans-serif" font-size="9" fill="#52606d">dog.635</text>
+<circle cx="736.0" cy="275.9" r="6" fill="#c0392b" fill-opacity="0.8"><title>dog.639: 1000 queries, L2=0.0938</title></circle>
+<text x="745.0" y="267.9" font-family="sans-serif" font-size="9" fill="#52606d">dog.639</text>
+<circle cx="736.0" cy="172.9" r="6" fill="#c0392b" fill-opacity="0.8"><title>dog.641: 1000 queries, L2=0.1921</title></circle>
+<text x="745.0" y="164.9" font-family="sans-serif" font-size="9" fill="#52606d">dog.641</text>
+<circle cx="736.0" cy="261.9" r="6" fill="#c0392b" fill-opacity="0.8"><title>dog.674: 1000 queries, L2=0.1071</title></circle>
+<text x="745.0" y="253.9" font-family="sans-serif" font-size="9" fill="#52606d">dog.674</text>
+<circle cx="736.0" cy="301.9" r="6" fill="#c0392b" fill-opacity="0.8"><title>dog.677: 1000 queries, L2=0.0689</title></circle>
+<text x="745.0" y="293.9" font-family="sans-serif" font-size="9" fill="#52606d">dog.677</text>
+<circle cx="648.2" cy="322.1" r="6" fill="#c0392b" fill-opacity="0.8"><title>dog.679: 869 queries, L2=0.0496</title></circle>
+<text x="657.2" y="314.1" font-family="sans-serif" font-size="9" fill="#52606d">dog.679</text>
+<circle cx="736.0" cy="212.2" r="6" fill="#c0392b" fill-opacity="0.8"><title>dog.692: 1000 queries, L2=0.1546</title></circle>
+<text x="745.0" y="204.2" font-family="sans-serif" font-size="9" fill="#52606d">dog.692</text>
+<circle cx="736.0" cy="263.6" r="6" fill="#c0392b" fill-opacity="0.8"><title>dog.698: 1000 queries, L2=0.1055</title></circle>
+<text x="745.0" y="255.6" font-family="sans-serif" font-size="9" fill="#52606d">dog.698</text>
+<circle cx="736.0" cy="187.9" r="6" fill="#c0392b" fill-opacity="0.8"><title>dog.713: 1000 queries, L2=0.1778</title></circle>
+<text x="745.0" y="179.9" font-family="sans-serif" font-size="9" fill="#52606d">dog.713</text>
+<circle cx="736.0" cy="185.4" r="6" fill="#c0392b" fill-opacity="0.8"><title>dog.719: 1000 queries, L2=0.1802</title></circle>
+<text x="745.0" y="177.4" font-family="sans-serif" font-size="9" fill="#52606d">dog.719</text>
+<circle cx="736.0" cy="124.2" r="6" fill="#c0392b" fill-opacity="0.8"><title>dog.722: 1000 queries, L2=0.2386</title></circle>
+<text x="745.0" y="116.2" font-family="sans-serif" font-size="9" fill="#52606d">dog.722</text>
+<circle cx="736.0" cy="248.3" r="6" fill="#c0392b" fill-opacity="0.8"><title>dog.726: 1000 queries, L2=0.1201</title></circle>
+<text x="745.0" y="240.3" font-family="sans-serif" font-size="9" fill="#52606d">dog.726</text>
+<circle cx="736.0" cy="213.3" r="6" fill="#c0392b" fill-opacity="0.8"><title>dog.744: 1000 queries, L2=0.1536</title></circle>
+<text x="745.0" y="205.3" font-family="sans-serif" font-size="9" fill="#52606d">dog.744</text>
+<circle cx="736.0" cy="110.3" r="6" fill="#c0392b" fill-opacity="0.8"><title>dog.750: 1000 queries, L2=0.2520</title></circle>
+<text x="745.0" y="102.3" font-family="sans-serif" font-size="9" fill="#52606d">dog.750</text>
+<circle cx="736.0" cy="235.1" r="6" fill="#c0392b" fill-opacity="0.8"><title>dog.751: 1000 queries, L2=0.1328</title></circle>
+<text x="745.0" y="227.1" font-family="sans-serif" font-size="9" fill="#52606d">dog.751</text>
+<circle cx="736.0" cy="203.5" r="6" fill="#c0392b" fill-opacity="0.8"><title>dog.758: 1000 queries, L2=0.1629</title></circle>
+<text x="745.0" y="195.5" font-family="sans-serif" font-size="9" fill="#52606d">dog.758</text>
+<circle cx="736.0" cy="170.0" r="6" fill="#c0392b" fill-opacity="0.8"><title>dog.767: 1000 queries, L2=0.1949</title></circle>
+<text x="745.0" y="162.0" font-family="sans-serif" font-size="9" fill="#52606d">dog.767</text>
+<circle cx="736.0" cy="256.6" r="6" fill="#c0392b" fill-opacity="0.8"><title>dog.768: 1000 queries, L2=0.1121</title></circle>
+<text x="745.0" y="248.6" font-family="sans-serif" font-size="9" fill="#52606d">dog.768</text>
+<circle cx="736.0" cy="111.7" r="6" fill="#c0392b" fill-opacity="0.8"><title>dog.770: 1000 queries, L2=0.2506</title></circle>
+<text x="745.0" y="103.7" font-family="sans-serif" font-size="9" fill="#52606d">dog.770</text>
+<circle cx="736.0" cy="159.7" r="6" fill="#c0392b" fill-opacity="0.8"><title>dog.772: 1000 queries, L2=0.2047</title></circle>
+<text x="745.0" y="151.7" font-family="sans-serif" font-size="9" fill="#52606d">dog.772</text>
+<circle cx="421.8" cy="327.1" r="6" fill="#c0392b" fill-opacity="0.8"><title>dog.787: 531 queries, L2=0.0448</title></circle>
+<text x="430.8" y="319.1" font-family="sans-serif" font-size="9" fill="#52606d">dog.787</text>
+<circle cx="736.0" cy="126.2" r="6" fill="#c0392b" fill-opacity="0.8"><title>dog.788: 1000 queries, L2=0.2368</title></circle>
+<text x="745.0" y="118.2" font-family="sans-serif" font-size="9" fill="#52606d">dog.788</text>
+<circle cx="736.0" cy="190.8" r="6" fill="#c0392b" fill-opacity="0.8"><title>dog.791: 1000 queries, L2=0.1751</title></circle>
+<text x="745.0" y="182.8" font-family="sans-serif" font-size="9" fill="#52606d">dog.791</text>
+<circle cx="736.0" cy="121.7" r="6" fill="#c0392b" fill-opacity="0.8"><title>dog.794: 1000 queries, L2=0.2410</title></circle>
+<text x="745.0" y="113.7" font-family="sans-serif" font-size="9" fill="#52606d">dog.794</text>
+<circle cx="736.0" cy="155.1" r="6" fill="#c0392b" fill-opacity="0.8"><title>dog.803: 1000 queries, L2=0.2091</title></circle>
+<text x="745.0" y="147.1" font-family="sans-serif" font-size="9" fill="#52606d">dog.803</text>
+<circle cx="736.0" cy="207.0" r="6" fill="#c0392b" fill-opacity="0.8"><title>dog.804: 1000 queries, L2=0.1595</title></circle>
+<text x="745.0" y="199.0" font-family="sans-serif" font-size="9" fill="#52606d">dog.804</text>
+<circle cx="736.0" cy="191.0" r="6" fill="#c0392b" fill-opacity="0.8"><title>dog.819: 1000 queries, L2=0.1749</title></circle>
+<text x="745.0" y="183.0" font-family="sans-serif" font-size="9" fill="#52606d">dog.819</text>
+<circle cx="736.0" cy="169.8" r="6" fill="#c0392b" fill-opacity="0.8"><title>dog.827: 1000 queries, L2=0.1951</title></circle>
+<text x="745.0" y="161.8" font-family="sans-serif" font-size="9" fill="#52606d">dog.827</text>
+<circle cx="736.0" cy="158.1" r="6" fill="#c0392b" fill-opacity="0.8"><title>dog.839: 1000 queries, L2=0.2062</title></circle>
+<text x="745.0" y="150.1" font-family="sans-serif" font-size="9" fill="#52606d">dog.839</text>
+<circle cx="736.0" cy="253.6" r="6" fill="#c0392b" fill-opacity="0.8"><title>dog.840: 1000 queries, L2=0.1150</title></circle>
+<text x="745.0" y="245.6" font-family="sans-serif" font-size="9" fill="#52606d">dog.840</text>
+<circle cx="736.0" cy="174.5" r="6" fill="#c0392b" fill-opacity="0.8"><title>dog.842: 1000 queries, L2=0.1906</title></circle>
+<text x="745.0" y="166.5" font-family="sans-serif" font-size="9" fill="#52606d">dog.842</text>
+<circle cx="736.0" cy="215.2" r="6" fill="#c0392b" fill-opacity="0.8"><title>dog.847: 1000 queries, L2=0.1517</title></circle>
+<text x="745.0" y="207.2" font-family="sans-serif" font-size="9" fill="#52606d">dog.847</text>
+<circle cx="736.0" cy="79.1" r="6" fill="#c0392b" fill-opacity="0.8"><title>dog.850: 1000 queries, L2=0.2818</title></circle>
+<text x="745.0" y="71.1" font-family="sans-serif" font-size="9" fill="#52606d">dog.850</text>
+<circle cx="736.0" cy="231.5" r="6" fill="#c0392b" fill-opacity="0.8"><title>dog.851: 1000 queries, L2=0.1361</title></circle>
+<text x="745.0" y="223.5" font-family="sans-serif" font-size="9" fill="#52606d">dog.851</text>
+<circle cx="736.0" cy="215.9" r="6" fill="#c0392b" fill-opacity="0.8"><title>dog.852: 1000 queries, L2=0.1510</title></circle>
+<text x="745.0" y="207.9" font-family="sans-serif" font-size="9" fill="#52606d">dog.852</text>
+<circle cx="736.0" cy="251.8" r="6" fill="#c0392b" fill-opacity="0.8"><title>dog.864: 1000 queries, L2=0.1167</title></circle>
+<text x="745.0" y="243.8" font-family="sans-serif" font-size="9" fill="#52606d">dog.864</text>
+<circle cx="736.0" cy="256.2" r="6" fill="#c0392b" fill-opacity="0.8"><title>dog.867: 1000 queries, L2=0.1125</title></circle>
+<text x="745.0" y="248.2" font-family="sans-serif" font-size="9" fill="#52606d">dog.867</text>
+<circle cx="736.0" cy="274.5" r="6" fill="#c0392b" fill-opacity="0.8"><title>dog.871: 1000 queries, L2=0.0951</title></circle>
+<text x="745.0" y="266.5" font-family="sans-serif" font-size="9" fill="#52606d">dog.871</text>
+<circle cx="736.0" cy="225.8" r="6" fill="#c0392b" fill-opacity="0.8"><title>dog.887: 1000 queries, L2=0.1416</title></circle>
+<text x="745.0" y="217.8" font-family="sans-serif" font-size="9" fill="#52606d">dog.887</text>
+<circle cx="736.0" cy="258.8" r="6" fill="#c0392b" fill-opacity="0.8"><title>dog.9: 1000 queries, L2=0.1100</title></circle>
+<text x="745.0" y="250.8" font-family="sans-serif" font-size="9" fill="#52606d">dog.9</text>
+<circle cx="736.0" cy="117.0" r="6" fill="#c0392b" fill-opacity="0.8"><title>dog.902: 1000 queries, L2=0.2456</title></circle>
+<text x="745.0" y="109.0" font-family="sans-serif" font-size="9" fill="#52606d">dog.902</text>
+<circle cx="736.0" cy="124.7" r="6" fill="#c0392b" fill-opacity="0.8"><title>dog.904: 1000 queries, L2=0.2382</title></circle>
+<text x="745.0" y="116.7" font-family="sans-serif" font-size="9" fill="#52606d">dog.904</text>
+<circle cx="736.0" cy="223.7" r="6" fill="#c0392b" fill-opacity="0.8"><title>dog.908: 1000 queries, L2=0.1436</title></circle>
+<text x="745.0" y="215.7" font-family="sans-serif" font-size="9" fill="#52606d">dog.908</text>
+<circle cx="736.0" cy="256.7" r="6" fill="#c0392b" fill-opacity="0.8"><title>dog.917: 1000 queries, L2=0.1120</title></circle>
+<text x="745.0" y="248.7" font-family="sans-serif" font-size="9" fill="#52606d">dog.917</text>
+<circle cx="736.0" cy="292.8" r="6" fill="#c0392b" fill-opacity="0.8"><title>dog.920: 1000 queries, L2=0.0776</title></circle>
+<text x="745.0" y="284.8" font-family="sans-serif" font-size="9" fill="#52606d">dog.920</text>
+<circle cx="736.0" cy="273.2" r="6" fill="#c0392b" fill-opacity="0.8"><title>dog.926: 1000 queries, L2=0.0963</title></circle>
+<text x="745.0" y="265.2" font-family="sans-serif" font-size="9" fill="#52606d">dog.926</text>
+<circle cx="736.0" cy="152.3" r="6" fill="#c0392b" fill-opacity="0.8"><title>dog.930: 1000 queries, L2=0.2118</title></circle>
+<text x="745.0" y="144.3" font-family="sans-serif" font-size="9" fill="#52606d">dog.930</text>
+<circle cx="736.0" cy="183.5" r="6" fill="#c0392b" fill-opacity="0.8"><title>dog.932: 1000 queries, L2=0.1820</title></circle>
+<text x="745.0" y="175.5" font-family="sans-serif" font-size="9" fill="#52606d">dog.932</text>
+<circle cx="736.0" cy="165.7" r="6" fill="#c0392b" fill-opacity="0.8"><title>dog.934: 1000 queries, L2=0.1990</title></circle>
+<text x="745.0" y="157.7" font-family="sans-serif" font-size="9" fill="#52606d">dog.934</text>
+<circle cx="736.0" cy="254.1" r="6" fill="#c0392b" fill-opacity="0.8"><title>dog.940: 1000 queries, L2=0.1145</title></circle>
+<text x="745.0" y="246.1" font-family="sans-serif" font-size="9" fill="#52606d">dog.940</text>
+<circle cx="736.0" cy="131.9" r="6" fill="#c0392b" fill-opacity="0.8"><title>dog.955: 1000 queries, L2=0.2313</title></circle>
+<text x="745.0" y="123.9" font-family="sans-serif" font-size="9" fill="#52606d">dog.955</text>
+<circle cx="736.0" cy="146.2" r="6" fill="#c0392b" fill-opacity="0.8"><title>dog.958: 1000 queries, L2=0.2177</title></circle>
+<text x="745.0" y="138.2" font-family="sans-serif" font-size="9" fill="#52606d">dog.958</text>
+<circle cx="736.0" cy="190.9" r="6" fill="#c0392b" fill-opacity="0.8"><title>dog.988: 1000 queries, L2=0.1750</title></circle>
+<text x="745.0" y="182.9" font-family="sans-serif" font-size="9" fill="#52606d">dog.988</text>
+<circle cx="736.0" cy="224.9" r="6" fill="#c0392b" fill-opacity="0.8"><title>cat.103: 1000 queries, L2=0.1424</title></circle>
+<text x="745.0" y="216.9" font-family="sans-serif" font-size="9" fill="#52606d">cat.103</text>
+<circle cx="736.0" cy="185.7" r="6" fill="#c0392b" fill-opacity="0.8"><title>cat.104: 1000 queries, L2=0.1799</title></circle>
+<text x="745.0" y="177.7" font-family="sans-serif" font-size="9" fill="#52606d">cat.104</text>
+<circle cx="736.0" cy="256.1" r="6" fill="#c0392b" fill-opacity="0.8"><title>cat.105: 1000 queries, L2=0.1126</title></circle>
+<text x="745.0" y="248.1" font-family="sans-serif" font-size="9" fill="#52606d">cat.105</text>
+<circle cx="736.0" cy="219.4" r="6" fill="#c0392b" fill-opacity="0.8"><title>cat.107: 1000 queries, L2=0.1477</title></circle>
+<text x="745.0" y="211.4" font-family="sans-serif" font-size="9" fill="#52606d">cat.107</text>
+<circle cx="736.0" cy="277.5" r="6" fill="#c0392b" fill-opacity="0.8"><title>cat.108: 1000 queries, L2=0.0922</title></circle>
+<text x="745.0" y="269.5" font-family="sans-serif" font-size="9" fill="#52606d">cat.108</text>
+<circle cx="736.0" cy="243.8" r="6" fill="#c0392b" fill-opacity="0.8"><title>cat.11: 1000 queries, L2=0.1244</title></circle>
+<text x="745.0" y="235.8" font-family="sans-serif" font-size="9" fill="#52606d">cat.11</text>
+<circle cx="736.0" cy="292.2" r="6" fill="#c0392b" fill-opacity="0.8"><title>cat.120: 1000 queries, L2=0.0781</title></circle>
+<text x="745.0" y="284.2" font-family="sans-serif" font-size="9" fill="#52606d">cat.120</text>
+<circle cx="736.0" cy="203.1" r="6" fill="#c0392b" fill-opacity="0.8"><title>cat.126: 1000 queries, L2=0.1632</title></circle>
+<text x="745.0" y="195.1" font-family="sans-serif" font-size="9" fill="#52606d">cat.126</text>
+<circle cx="269.0" cy="322.0" r="6" fill="#c0392b" fill-opacity="0.8"><title>cat.13: 303 queries, L2=0.0497</title></circle>
+<text x="278.0" y="314.0" font-family="sans-serif" font-size="9" fill="#52606d">cat.13</text>
+<circle cx="736.0" cy="258.7" r="6" fill="#c0392b" fill-opacity="0.8"><title>cat.144: 1000 queries, L2=0.1102</title></circle>
+<text x="745.0" y="250.7" font-family="sans-serif" font-size="9" fill="#52606d">cat.144</text>
+<circle cx="736.0" cy="203.9" r="6" fill="#c0392b" fill-opacity="0.8"><title>cat.146: 1000 queries, L2=0.1625</title></circle>
+<text x="745.0" y="195.9" font-family="sans-serif" font-size="9" fill="#52606d">cat.146</text>
+<circle cx="736.0" cy="198.3" r="6" fill="#c0392b" fill-opacity="0.8"><title>cat.151: 1000 queries, L2=0.1678</title></circle>
+<text x="745.0" y="190.3" font-family="sans-serif" font-size="9" fill="#52606d">cat.151</text>
+<circle cx="736.0" cy="240.8" r="6" fill="#c0392b" fill-opacity="0.8"><title>cat.159: 1000 queries, L2=0.1273</title></circle>
+<text x="745.0" y="232.8" font-family="sans-serif" font-size="9" fill="#52606d">cat.159</text>
+<circle cx="736.0" cy="255.5" r="6" fill="#c0392b" fill-opacity="0.8"><title>cat.16: 1000 queries, L2=0.1132</title></circle>
+<text x="745.0" y="247.5" font-family="sans-serif" font-size="9" fill="#52606d">cat.16</text>
+<circle cx="736.0" cy="251.3" r="6" fill="#c0392b" fill-opacity="0.8"><title>cat.160: 1000 queries, L2=0.1173</title></circle>
+<text x="745.0" y="243.3" font-family="sans-serif" font-size="9" fill="#52606d">cat.160</text>
+<circle cx="736.0" cy="198.5" r="6" fill="#c0392b" fill-opacity="0.8"><title>cat.17: 1000 queries, L2=0.1677</title></circle>
+<text x="745.0" y="190.5" font-family="sans-serif" font-size="9" fill="#52606d">cat.17</text>
+<circle cx="736.0" cy="205.9" r="6" fill="#c0392b" fill-opacity="0.8"><title>cat.173: 1000 queries, L2=0.1606</title></circle>
+<text x="745.0" y="197.9" font-family="sans-serif" font-size="9" fill="#52606d">cat.173</text>
+<circle cx="736.0" cy="148.8" r="6" fill="#c0392b" fill-opacity="0.8"><title>cat.174: 1000 queries, L2=0.2152</title></circle>
+<text x="745.0" y="140.8" font-family="sans-serif" font-size="9" fill="#52606d">cat.174</text>
+<circle cx="543.7" cy="321.8" r="6" fill="#c0392b" fill-opacity="0.8"><title>cat.176: 713 queries, L2=0.0499</title></circle>
+<text x="552.7" y="313.8" font-family="sans-serif" font-size="9" fill="#52606d">cat.176</text>
+<circle cx="736.0" cy="266.1" r="6" fill="#c0392b" fill-opacity="0.8"><title>cat.183: 1000 queries, L2=0.1031</title></circle>
+<text x="745.0" y="258.1" font-family="sans-serif" font-size="9" fill="#52606d">cat.183</text>
+<circle cx="736.0" cy="223.4" r="6" fill="#c0392b" fill-opacity="0.8"><title>cat.194: 1000 queries, L2=0.1439</title></circle>
+<text x="745.0" y="215.4" font-family="sans-serif" font-size="9" fill="#52606d">cat.194</text>
+<circle cx="736.0" cy="198.9" r="6" fill="#c0392b" fill-opacity="0.8"><title>cat.195: 1000 queries, L2=0.1673</title></circle>
+<text x="745.0" y="190.9" font-family="sans-serif" font-size="9" fill="#52606d">cat.195</text>
+<circle cx="736.0" cy="230.4" r="6" fill="#c0392b" fill-opacity="0.8"><title>cat.202: 1000 queries, L2=0.1372</title></circle>
+<text x="745.0" y="222.4" font-family="sans-serif" font-size="9" fill="#52606d">cat.202</text>
+<circle cx="736.0" cy="228.0" r="6" fill="#c0392b" fill-opacity="0.8"><title>cat.206: 1000 queries, L2=0.1395</title></circle>
+<text x="745.0" y="220.0" font-family="sans-serif" font-size="9" fill="#52606d">cat.206</text>
+<circle cx="736.0" cy="203.0" r="6" fill="#c0392b" fill-opacity="0.8"><title>cat.21: 1000 queries, L2=0.1634</title></circle>
+<text x="745.0" y="195.0" font-family="sans-serif" font-size="9" fill="#52606d">cat.21</text>
+<circle cx="736.0" cy="268.0" r="6" fill="#c0392b" fill-opacity="0.8"><title>cat.215: 1000 queries, L2=0.1013</title></circle>
+<text x="745.0" y="260.0" font-family="sans-serif" font-size="9" fill="#52606d">cat.215</text>
+<circle cx="736.0" cy="250.8" r="6" fill="#c0392b" fill-opacity="0.8"><title>cat.220: 1000 queries, L2=0.1177</title></circle>
+<text x="745.0" y="242.8" font-family="sans-serif" font-size="9" fill="#52606d">cat.220</text>
+<circle cx="736.0" cy="220.8" r="6" fill="#c0392b" fill-opacity="0.8"><title>cat.226: 1000 queries, L2=0.1464</title></circle>
+<text x="745.0" y="212.8" font-family="sans-serif" font-size="9" fill="#52606d">cat.226</text>
+<circle cx="736.0" cy="260.2" r="6" fill="#c0392b" fill-opacity="0.8"><title>cat.227: 1000 queries, L2=0.1087</title></circle>
+<text x="745.0" y="252.2" font-family="sans-serif" font-size="9" fill="#52606d">cat.227</text>
+<circle cx="736.0" cy="296.7" r="6" fill="#c0392b" fill-opacity="0.8"><title>cat.23: 1000 queries, L2=0.0739</title></circle>
+<text x="745.0" y="288.7" font-family="sans-serif" font-size="9" fill="#52606d">cat.23</text>
+<circle cx="736.0" cy="222.5" r="6" fill="#c0392b" fill-opacity="0.8"><title>cat.237: 1000 queries, L2=0.1447</title></circle>
+<text x="745.0" y="214.5" font-family="sans-serif" font-size="9" fill="#52606d">cat.237</text>
+<circle cx="736.0" cy="189.7" r="6" fill="#c0392b" fill-opacity="0.8"><title>cat.239: 1000 queries, L2=0.1760</title></circle>
+<text x="745.0" y="181.7" font-family="sans-serif" font-size="9" fill="#52606d">cat.239</text>
+<circle cx="736.0" cy="258.6" r="6" fill="#c0392b" fill-opacity="0.8"><title>cat.243: 1000 queries, L2=0.1102</title></circle>
+<text x="745.0" y="250.6" font-family="sans-serif" font-size="9" fill="#52606d">cat.243</text>
+<circle cx="736.0" cy="311.2" r="6" fill="#c0392b" fill-opacity="0.8"><title>cat.245: 1000 queries, L2=0.0600</title></circle>
+<text x="745.0" y="303.2" font-family="sans-serif" font-size="9" fill="#52606d">cat.245</text>
+<circle cx="736.0" cy="251.5" r="6" fill="#c0392b" fill-opacity="0.8"><title>cat.247: 1000 queries, L2=0.1170</title></circle>
+<text x="745.0" y="243.5" font-family="sans-serif" font-size="9" fill="#52606d">cat.247</text>
+<circle cx="736.0" cy="245.1" r="6" fill="#c0392b" fill-opacity="0.8"><title>cat.251: 1000 queries, L2=0.1231</title></circle>
+<text x="745.0" y="237.1" font-family="sans-serif" font-size="9" fill="#52606d">cat.251</text>
+<circle cx="736.0" cy="270.2" r="6" fill="#c0392b" fill-opacity="0.8"><title>cat.253: 1000 queries, L2=0.0992</title></circle>
+<text x="745.0" y="262.2" font-family="sans-serif" font-size="9" fill="#52606d">cat.253</text>
+<circle cx="736.0" cy="209.1" r="6" fill="#c0392b" fill-opacity="0.8"><title>cat.257: 1000 queries, L2=0.1576</title></circle>
+<text x="745.0" y="201.1" font-family="sans-serif" font-size="9" fill="#52606d">cat.257</text>
+<circle cx="736.0" cy="184.1" r="6" fill="#c0392b" fill-opacity="0.8"><title>cat.269: 1000 queries, L2=0.1814</title></circle>
+<text x="745.0" y="176.1" font-family="sans-serif" font-size="9" fill="#52606d">cat.269</text>
+<circle cx="736.0" cy="257.5" r="6" fill="#c0392b" fill-opacity="0.8"><title>cat.27: 1000 queries, L2=0.1113</title></circle>
+<text x="745.0" y="249.5" font-family="sans-serif" font-size="9" fill="#52606d">cat.27</text>
+<circle cx="736.0" cy="280.0" r="6" fill="#c0392b" fill-opacity="0.8"><title>cat.28: 1000 queries, L2=0.0898</title></circle>
+<text x="745.0" y="272.0" font-family="sans-serif" font-size="9" fill="#52606d">cat.28</text>
+<circle cx="736.0" cy="243.5" r="6" fill="#c0392b" fill-opacity="0.8"><title>cat.291: 1000 queries, L2=0.1247</title></circle>
+<text x="745.0" y="235.5" font-family="sans-serif" font-size="9" fill="#52606d">cat.291</text>
+<circle cx="736.0" cy="251.4" r="6" fill="#c0392b" fill-opacity="0.8"><title>cat.292: 1000 queries, L2=0.1171</title></circle>
+<text x="745.0" y="243.4" font-family="sans-serif" font-size="9" fill="#52606d">cat.292</text>
+<circle cx="736.0" cy="246.0" r="6" fill="#c0392b" fill-opacity="0.8"><title>cat.294: 1000 queries, L2=0.1223</title></circle>
+<text x="745.0" y="238.0" font-family="sans-serif" font-size="9" fill="#52606d">cat.294</text>
+<circle cx="736.0" cy="256.4" r="6" fill="#c0392b" fill-opacity="0.8"><title>cat.317: 1000 queries, L2=0.1124</title></circle>
+<text x="745.0" y="248.4" font-family="sans-serif" font-size="9" fill="#52606d">cat.317</text>
+<circle cx="736.0" cy="235.2" r="6" fill="#c0392b" fill-opacity="0.8"><title>cat.322: 1000 queries, L2=0.1326</title></circle>
+<text x="745.0" y="227.2" font-family="sans-serif" font-size="9" fill="#52606d">cat.322</text>
+<circle cx="736.0" cy="300.3" r="6" fill="#c0392b" fill-opacity="0.8"><title>cat.326: 1000 queries, L2=0.0704</title></circle>
+<text x="745.0" y="292.3" font-family="sans-serif" font-size="9" fill="#52606d">cat.326</text>
+<circle cx="736.0" cy="121.1" r="6" fill="#c0392b" fill-opacity="0.8"><title>cat.332: 1000 queries, L2=0.2416</title></circle>
+<text x="745.0" y="113.1" font-family="sans-serif" font-size="9" fill="#52606d">cat.332</text>
+<circle cx="736.0" cy="215.6" r="6" fill="#c0392b" fill-opacity="0.8"><title>cat.338: 1000 queries, L2=0.1513</title></circle>
+<text x="745.0" y="207.6" font-family="sans-serif" font-size="9" fill="#52606d">cat.338</text>
+<circle cx="736.0" cy="226.8" r="6" fill="#c0392b" fill-opacity="0.8"><title>cat.339: 1000 queries, L2=0.1406</title></circle>
+<text x="745.0" y="218.8" font-family="sans-serif" font-size="9" fill="#52606d">cat.339</text>
+<circle cx="736.0" cy="289.6" r="6" fill="#c0392b" fill-opacity="0.8"><title>cat.340: 1000 queries, L2=0.0806</title></circle>
+<text x="745.0" y="281.6" font-family="sans-serif" font-size="9" fill="#52606d">cat.340</text>
+<circle cx="736.0" cy="244.7" r="6" fill="#c0392b" fill-opacity="0.8"><title>cat.354: 1000 queries, L2=0.1235</title></circle>
+<text x="745.0" y="236.7" font-family="sans-serif" font-size="9" fill="#52606d">cat.354</text>
+<circle cx="736.0" cy="185.0" r="6" fill="#c0392b" fill-opacity="0.8"><title>cat.358: 1000 queries, L2=0.1806</title></circle>
+<text x="745.0" y="177.0" font-family="sans-serif" font-size="9" fill="#52606d">cat.358</text>
+<circle cx="736.0" cy="263.7" r="6" fill="#c0392b" fill-opacity="0.8"><title>cat.362: 1000 queries, L2=0.1054</title></circle>
+<text x="745.0" y="255.7" font-family="sans-serif" font-size="9" fill="#52606d">cat.362</text>
+<circle cx="736.0" cy="278.8" r="6" fill="#c0392b" fill-opacity="0.8"><title>cat.371: 1000 queries, L2=0.0909</title></circle>
+<text x="745.0" y="270.8" font-family="sans-serif" font-size="9" fill="#52606d">cat.371</text>
+<circle cx="736.0" cy="251.1" r="6" fill="#c0392b" fill-opacity="0.8"><title>cat.375: 1000 queries, L2=0.1174</title></circle>
+<text x="745.0" y="243.1" font-family="sans-serif" font-size="9" fill="#52606d">cat.375</text>
+<circle cx="736.0" cy="243.2" r="6" fill="#c0392b" fill-opacity="0.8"><title>cat.380: 1000 queries, L2=0.1249</title></circle>
+<text x="745.0" y="235.2" font-family="sans-serif" font-size="9" fill="#52606d">cat.380</text>
+<circle cx="736.0" cy="259.9" r="6" fill="#c0392b" fill-opacity="0.8"><title>cat.381: 1000 queries, L2=0.1090</title></circle>
+<text x="745.0" y="251.9" font-family="sans-serif" font-size="9" fill="#52606d">cat.381</text>
+<circle cx="736.0" cy="225.0" r="6" fill="#c0392b" fill-opacity="0.8"><title>cat.389: 1000 queries, L2=0.1423</title></circle>
+<text x="745.0" y="217.0" font-family="sans-serif" font-size="9" fill="#52606d">cat.389</text>
+<circle cx="736.0" cy="300.6" r="6" fill="#c0392b" fill-opacity="0.8"><title>cat.392: 1000 queries, L2=0.0702</title></circle>
+<text x="745.0" y="292.6" font-family="sans-serif" font-size="9" fill="#52606d">cat.392</text>
+<circle cx="736.0" cy="258.8" r="6" fill="#c0392b" fill-opacity="0.8"><title>cat.393: 1000 queries, L2=0.1101</title></circle>
+<text x="745.0" y="250.8" font-family="sans-serif" font-size="9" fill="#52606d">cat.393</text>
+<circle cx="736.0" cy="271.0" r="6" fill="#c0392b" fill-opacity="0.8"><title>cat.394: 1000 queries, L2=0.0984</title></circle>
+<text x="745.0" y="263.0" font-family="sans-serif" font-size="9" fill="#52606d">cat.394</text>
+<circle cx="736.0" cy="134.1" r="6" fill="#c0392b" fill-opacity="0.8"><title>cat.397: 1000 queries, L2=0.2292</title></circle>
+<text x="745.0" y="126.1" font-family="sans-serif" font-size="9" fill="#52606d">cat.397</text>
+<circle cx="736.0" cy="211.1" r="6" fill="#c0392b" fill-opacity="0.8"><title>cat.4011: 1000 queries, L2=0.1557</title></circle>
+<text x="745.0" y="203.1" font-family="sans-serif" font-size="9" fill="#52606d">cat.4011</text>
+<circle cx="736.0" cy="255.5" r="6" fill="#c0392b" fill-opacity="0.8"><title>cat.4027: 1000 queries, L2=0.1132</title></circle>
+<text x="745.0" y="247.5" font-family="sans-serif" font-size="9" fill="#52606d">cat.4027</text>
+<circle cx="736.0" cy="287.8" r="6" fill="#c0392b" fill-opacity="0.8"><title>cat.404: 1000 queries, L2=0.0824</title></circle>
+<text x="745.0" y="279.8" font-family="sans-serif" font-size="9" fill="#52606d">cat.404</text>
+<circle cx="736.0" cy="251.8" r="6" fill="#c0392b" fill-opacity="0.8"><title>cat.41: 1000 queries, L2=0.1167</title></circle>
+<text x="745.0" y="243.8" font-family="sans-serif" font-size="9" fill="#52606d">cat.41</text>
+<circle cx="736.0" cy="305.4" r="6" fill="#c0392b" fill-opacity="0.8"><title>cat.426: 1000 queries, L2=0.0656</title></circle>
+<text x="745.0" y="297.4" font-family="sans-serif" font-size="9" fill="#52606d">cat.426</text>
+<circle cx="736.0" cy="290.2" r="6" fill="#c0392b" fill-opacity="0.8"><title>cat.433: 1000 queries, L2=0.0801</title></circle>
+<text x="745.0" y="282.2" font-family="sans-serif" font-size="9" fill="#52606d">cat.433</text>
+<circle cx="736.0" cy="304.8" r="6" fill="#c0392b" fill-opacity="0.8"><title>cat.446: 1000 queries, L2=0.0661</title></circle>
+<text x="745.0" y="296.8" font-family="sans-serif" font-size="9" fill="#52606d">cat.446</text>
+<circle cx="736.0" cy="214.3" r="6" fill="#c0392b" fill-opacity="0.8"><title>cat.455: 1000 queries, L2=0.1526</title></circle>
+<text x="745.0" y="206.3" font-family="sans-serif" font-size="9" fill="#52606d">cat.455</text>
+<circle cx="736.0" cy="287.4" r="6" fill="#c0392b" fill-opacity="0.8"><title>cat.459: 1000 queries, L2=0.0827</title></circle>
+<text x="745.0" y="279.4" font-family="sans-serif" font-size="9" fill="#52606d">cat.459</text>
+<circle cx="736.0" cy="236.8" r="6" fill="#c0392b" fill-opacity="0.8"><title>cat.46: 1000 queries, L2=0.1310</title></circle>
+<text x="745.0" y="228.8" font-family="sans-serif" font-size="9" fill="#52606d">cat.46</text>
+<circle cx="736.0" cy="172.6" r="6" fill="#c0392b" fill-opacity="0.8"><title>cat.471: 1000 queries, L2=0.1924</title></circle>
+<text x="745.0" y="164.6" font-family="sans-serif" font-size="9" fill="#52606d">cat.471</text>
+<circle cx="736.0" cy="271.4" r="6" fill="#c0392b" fill-opacity="0.8"><title>cat.487: 1000 queries, L2=0.0980</title></circle>
+<text x="745.0" y="263.4" font-family="sans-serif" font-size="9" fill="#52606d">cat.487</text>
+<circle cx="736.0" cy="318.8" r="6" fill="#c0392b" fill-opacity="0.8"><title>cat.489: 1000 queries, L2=0.0527</title></circle>
+<text x="745.0" y="310.8" font-family="sans-serif" font-size="9" fill="#52606d">cat.489</text>
+<circle cx="736.0" cy="231.7" r="6" fill="#c0392b" fill-opacity="0.8"><title>cat.495: 1000 queries, L2=0.1360</title></circle>
+<text x="745.0" y="223.7" font-family="sans-serif" font-size="9" fill="#52606d">cat.495</text>
+<circle cx="736.0" cy="182.3" r="6" fill="#c0392b" fill-opacity="0.8"><title>cat.500: 1000 queries, L2=0.1832</title></circle>
+<text x="745.0" y="174.3" font-family="sans-serif" font-size="9" fill="#52606d">cat.500</text>
+<circle cx="736.0" cy="273.7" r="6" fill="#c0392b" fill-opacity="0.8"><title>cat.517: 1000 queries, L2=0.0958</title></circle>
+<text x="745.0" y="265.7" font-family="sans-serif" font-size="9" fill="#52606d">cat.517</text>
+<circle cx="736.0" cy="231.1" r="6" fill="#c0392b" fill-opacity="0.8"><title>cat.525: 1000 queries, L2=0.1365</title></circle>
+<text x="745.0" y="223.1" font-family="sans-serif" font-size="9" fill="#52606d">cat.525</text>
+<circle cx="736.0" cy="242.7" r="6" fill="#c0392b" fill-opacity="0.8"><title>cat.534: 1000 queries, L2=0.1255</title></circle>
+<text x="745.0" y="234.7" font-family="sans-serif" font-size="9" fill="#52606d">cat.534</text>
+<circle cx="736.0" cy="212.0" r="6" fill="#c0392b" fill-opacity="0.8"><title>cat.538: 1000 queries, L2=0.1548</title></circle>
+<text x="745.0" y="204.0" font-family="sans-serif" font-size="9" fill="#52606d">cat.538</text>
+<circle cx="736.0" cy="311.4" r="6" fill="#c0392b" fill-opacity="0.8"><title>cat.540: 1000 queries, L2=0.0598</title></circle>
+<text x="745.0" y="303.4" font-family="sans-serif" font-size="9" fill="#52606d">cat.540</text>
+<circle cx="736.0" cy="219.5" r="6" fill="#c0392b" fill-opacity="0.8"><title>cat.541: 1000 queries, L2=0.1476</title></circle>
+<text x="745.0" y="211.5" font-family="sans-serif" font-size="9" fill="#52606d">cat.541</text>
+<circle cx="736.0" cy="272.5" r="6" fill="#c0392b" fill-opacity="0.8"><title>cat.546: 1000 queries, L2=0.0970</title></circle>
+<text x="745.0" y="264.5" font-family="sans-serif" font-size="9" fill="#52606d">cat.546</text>
+<circle cx="736.0" cy="255.7" r="6" fill="#c0392b" fill-opacity="0.8"><title>cat.560: 1000 queries, L2=0.1131</title></circle>
+<text x="745.0" y="247.7" font-family="sans-serif" font-size="9" fill="#52606d">cat.560</text>
+<circle cx="736.0" cy="260.9" r="6" fill="#c0392b" fill-opacity="0.8"><title>cat.564: 1000 queries, L2=0.1080</title></circle>
+<text x="745.0" y="252.9" font-family="sans-serif" font-size="9" fill="#52606d">cat.564</text>
+<circle cx="736.0" cy="172.6" r="6" fill="#c0392b" fill-opacity="0.8"><title>cat.584: 1000 queries, L2=0.1924</title></circle>
+<text x="745.0" y="164.6" font-family="sans-serif" font-size="9" fill="#52606d">cat.584</text>
+<circle cx="661.6" cy="322.3" r="6" fill="#c0392b" fill-opacity="0.8"><title>cat.585: 889 queries, L2=0.0494</title></circle>
+<text x="670.6" y="314.3" font-family="sans-serif" font-size="9" fill="#52606d">cat.585</text>
+<circle cx="656.9" cy="323.1" r="6" fill="#c0392b" fill-opacity="0.8"><title>cat.588: 882 queries, L2=0.0486</title></circle>
+<text x="665.9" y="315.1" font-family="sans-serif" font-size="9" fill="#52606d">cat.588</text>
+<circle cx="736.0" cy="231.2" r="6" fill="#c0392b" fill-opacity="0.8"><title>cat.590: 1000 queries, L2=0.1364</title></circle>
+<text x="745.0" y="223.2" font-family="sans-serif" font-size="9" fill="#52606d">cat.590</text>
+<circle cx="736.0" cy="226.1" r="6" fill="#c0392b" fill-opacity="0.8"><title>cat.60: 1000 queries, L2=0.1413</title></circle>
+<text x="745.0" y="218.1" font-family="sans-serif" font-size="9" fill="#52606d">cat.60</text>
+<circle cx="92.1" cy="324.8" r="6" fill="#c0392b" fill-opacity="0.8"><title>cat.600: 39 queries, L2=0.0470</title></circle>
+<text x="101.1" y="316.8" font-family="sans-serif" font-size="9" fill="#52606d">cat.600</text>
+<circle cx="736.0" cy="198.6" r="6" fill="#c0392b" fill-opacity="0.8"><title>cat.613: 1000 queries, L2=0.1676</title></circle>
+<text x="745.0" y="190.6" font-family="sans-serif" font-size="9" fill="#52606d">cat.613</text>
+<circle cx="736.0" cy="249.1" r="6" fill="#c0392b" fill-opacity="0.8"><title>cat.62: 1000 queries, L2=0.1193</title></circle>
+<text x="745.0" y="241.1" font-family="sans-serif" font-size="9" fill="#52606d">cat.62</text>
+<circle cx="736.0" cy="271.0" r="6" fill="#c0392b" fill-opacity="0.8"><title>cat.623: 1000 queries, L2=0.0984</title></circle>
+<text x="745.0" y="263.0" font-family="sans-serif" font-size="9" fill="#52606d">cat.623</text>
+<circle cx="736.0" cy="207.1" r="6" fill="#c0392b" fill-opacity="0.8"><title>cat.629: 1000 queries, L2=0.1595</title></circle>
+<text x="745.0" y="199.1" font-family="sans-serif" font-size="9" fill="#52606d">cat.629</text>
+<circle cx="736.0" cy="263.3" r="6" fill="#c0392b" fill-opacity="0.8"><title>cat.659: 1000 queries, L2=0.1057</title></circle>
+<text x="745.0" y="255.3" font-family="sans-serif" font-size="9" fill="#52606d">cat.659</text>
+<circle cx="736.0" cy="248.1" r="6" fill="#c0392b" fill-opacity="0.8"><title>cat.663: 1000 queries, L2=0.1203</title></circle>
+<text x="745.0" y="240.1" font-family="sans-serif" font-size="9" fill="#52606d">cat.663</text>
+<circle cx="736.0" cy="289.5" r="6" fill="#c0392b" fill-opacity="0.8"><title>cat.668: 1000 queries, L2=0.0807</title></circle>
+<text x="745.0" y="281.5" font-family="sans-serif" font-size="9" fill="#52606d">cat.668</text>
+<circle cx="736.0" cy="197.9" r="6" fill="#c0392b" fill-opacity="0.8"><title>cat.687: 1000 queries, L2=0.1683</title></circle>
+<text x="745.0" y="189.9" font-family="sans-serif" font-size="9" fill="#52606d">cat.687</text>
+<circle cx="736.0" cy="264.0" r="6" fill="#c0392b" fill-opacity="0.8"><title>cat.688: 1000 queries, L2=0.1051</title></circle>
+<text x="745.0" y="256.0" font-family="sans-serif" font-size="9" fill="#52606d">cat.688</text>
+<circle cx="736.0" cy="188.0" r="6" fill="#c0392b" fill-opacity="0.8"><title>cat.693: 1000 queries, L2=0.1778</title></circle>
+<text x="745.0" y="180.0" font-family="sans-serif" font-size="9" fill="#52606d">cat.693</text>
+<circle cx="736.0" cy="243.3" r="6" fill="#c0392b" fill-opacity="0.8"><title>cat.697: 1000 queries, L2=0.1249</title></circle>
+<text x="745.0" y="235.3" font-family="sans-serif" font-size="9" fill="#52606d">cat.697</text>
+<circle cx="736.0" cy="169.6" r="6" fill="#c0392b" fill-opacity="0.8"><title>cat.699: 1000 queries, L2=0.1953</title></circle>
+<text x="745.0" y="161.6" font-family="sans-serif" font-size="9" fill="#52606d">cat.699</text>
+<circle cx="736.0" cy="296.0" r="6" fill="#c0392b" fill-opacity="0.8"><title>cat.702: 1000 queries, L2=0.0745</title></circle>
+<text x="745.0" y="288.0" font-family="sans-serif" font-size="9" fill="#52606d">cat.702</text>
+<circle cx="736.0" cy="300.4" r="6" fill="#c0392b" fill-opacity="0.8"><title>cat.716: 1000 queries, L2=0.0703</title></circle>
+<text x="745.0" y="292.4" font-family="sans-serif" font-size="9" fill="#52606d">cat.716</text>
+<circle cx="736.0" cy="212.3" r="6" fill="#c0392b" fill-opacity="0.8"><title>cat.718: 1000 queries, L2=0.1545</title></circle>
+<text x="745.0" y="204.3" font-family="sans-serif" font-size="9" fill="#52606d">cat.718</text>
+<circle cx="736.0" cy="257.4" r="6" fill="#c0392b" fill-opacity="0.8"><title>cat.719: 1000 queries, L2=0.1114</title></circle>
+<text x="745.0" y="249.4" font-family="sans-serif" font-size="9" fill="#52606d">cat.719</text>
+<circle cx="736.0" cy="278.4" r="6" fill="#c0392b" fill-opacity="0.8"><title>cat.725: 1000 queries, L2=0.0913</title></circle>
+<text x="745.0" y="270.4" font-family="sans-serif" font-size="9" fill="#52606d">cat.725</text>
+<circle cx="736.0" cy="258.7" r="6" fill="#c0392b" fill-opacity="0.8"><title>cat.73: 1000 queries, L2=0.1102</title></circle>
+<text x="745.0" y="250.7" font-family="sans-serif" font-size="9" fill="#52606d">cat.73</text>
+<circle cx="736.0" cy="244.7" r="6" fill="#c0392b" fill-opacity="0.8"><title>cat.733: 1000 queries, L2=0.1235</title></circle>
+<text x="745.0" y="236.7" font-family="sans-serif" font-size="9" fill="#52606d">cat.733</text>
+<circle cx="736.0" cy="300.6" r="6" fill="#c0392b" fill-opacity="0.8"><title>cat.735: 1000 queries, L2=0.0701</title></circle>
+<text x="745.0" y="292.6" font-family="sans-serif" font-size="9" fill="#52606d">cat.735</text>
+<circle cx="736.0" cy="221.1" r="6" fill="#c0392b" fill-opacity="0.8"><title>cat.742: 1000 queries, L2=0.1461</title></circle>
+<text x="745.0" y="213.1" font-family="sans-serif" font-size="9" fill="#52606d">cat.742</text>
+<circle cx="736.0" cy="293.1" r="6" fill="#c0392b" fill-opacity="0.8"><title>cat.756: 1000 queries, L2=0.0772</title></circle>
+<text x="745.0" y="285.1" font-family="sans-serif" font-size="9" fill="#52606d">cat.756</text>
+<circle cx="106.9" cy="328.0" r="6" fill="#c0392b" fill-opacity="0.8"><title>cat.781: 61 queries, L2=0.0439</title></circle>
+<text x="115.9" y="320.0" font-family="sans-serif" font-size="9" fill="#52606d">cat.781</text>
+<circle cx="736.0" cy="299.5" r="6" fill="#c0392b" fill-opacity="0.8"><title>cat.782: 1000 queries, L2=0.0712</title></circle>
+<text x="745.0" y="291.5" font-family="sans-serif" font-size="9" fill="#52606d">cat.782</text>
+<circle cx="736.0" cy="203.5" r="6" fill="#c0392b" fill-opacity="0.8"><title>cat.784: 1000 queries, L2=0.1629</title></circle>
+<text x="745.0" y="195.5" font-family="sans-serif" font-size="9" fill="#52606d">cat.784</text>
+<circle cx="736.0" cy="300.1" r="6" fill="#c0392b" fill-opacity="0.8"><title>cat.80: 1000 queries, L2=0.0706</title></circle>
+<text x="745.0" y="292.1" font-family="sans-serif" font-size="9" fill="#52606d">cat.80</text>
+<circle cx="736.0" cy="212.3" r="6" fill="#c0392b" fill-opacity="0.8"><title>cat.804: 1000 queries, L2=0.1545</title></circle>
+<text x="745.0" y="204.3" font-family="sans-serif" font-size="9" fill="#52606d">cat.804</text>
+<circle cx="736.0" cy="269.1" r="6" fill="#c0392b" fill-opacity="0.8"><title>cat.813: 1000 queries, L2=0.1002</title></circle>
+<text x="745.0" y="261.1" font-family="sans-serif" font-size="9" fill="#52606d">cat.813</text>
+<circle cx="736.0" cy="263.7" r="6" fill="#c0392b" fill-opacity="0.8"><title>cat.819: 1000 queries, L2=0.1054</title></circle>
+<text x="745.0" y="255.7" font-family="sans-serif" font-size="9" fill="#52606d">cat.819</text>
+<circle cx="736.0" cy="283.1" r="6" fill="#c0392b" fill-opacity="0.8"><title>cat.828: 1000 queries, L2=0.0868</title></circle>
+<text x="745.0" y="275.1" font-family="sans-serif" font-size="9" fill="#52606d">cat.828</text>
+<circle cx="736.0" cy="254.4" r="6" fill="#c0392b" fill-opacity="0.8"><title>cat.838: 1000 queries, L2=0.1143</title></circle>
+<text x="745.0" y="246.4" font-family="sans-serif" font-size="9" fill="#52606d">cat.838</text>
+<circle cx="736.0" cy="266.6" r="6" fill="#c0392b" fill-opacity="0.8"><title>cat.846: 1000 queries, L2=0.1026</title></circle>
+<text x="745.0" y="258.6" font-family="sans-serif" font-size="9" fill="#52606d">cat.846</text>
+<circle cx="736.0" cy="265.9" r="6" fill="#c0392b" fill-opacity="0.8"><title>cat.848: 1000 queries, L2=0.1032</title></circle>
+<text x="745.0" y="257.9" font-family="sans-serif" font-size="9" fill="#52606d">cat.848</text>
+<circle cx="736.0" cy="254.0" r="6" fill="#c0392b" fill-opacity="0.8"><title>cat.85: 1000 queries, L2=0.1147</title></circle>
+<text x="745.0" y="246.0" font-family="sans-serif" font-size="9" fill="#52606d">cat.85</text>
+<circle cx="736.0" cy="264.9" r="6" fill="#c0392b" fill-opacity="0.8"><title>cat.856: 1000 queries, L2=0.1042</title></circle>
+<text x="745.0" y="256.9" font-family="sans-serif" font-size="9" fill="#52606d">cat.856</text>
+<circle cx="736.0" cy="231.6" r="6" fill="#c0392b" fill-opacity="0.8"><title>cat.86: 1000 queries, L2=0.1361</title></circle>
+<text x="745.0" y="223.6" font-family="sans-serif" font-size="9" fill="#52606d">cat.86</text>
+<circle cx="736.0" cy="309.2" r="6" fill="#c0392b" fill-opacity="0.8"><title>cat.869: 1000 queries, L2=0.0620</title></circle>
+<text x="745.0" y="301.2" font-family="sans-serif" font-size="9" fill="#52606d">cat.869</text>
+<circle cx="736.0" cy="224.8" r="6" fill="#c0392b" fill-opacity="0.8"><title>cat.870: 1000 queries, L2=0.1426</title></circle>
+<text x="745.0" y="216.8" font-family="sans-serif" font-size="9" fill="#52606d">cat.870</text>
+<circle cx="736.0" cy="236.8" r="6" fill="#c0392b" fill-opacity="0.8"><title>cat.872: 1000 queries, L2=0.1311</title></circle>
+<text x="745.0" y="228.8" font-family="sans-serif" font-size="9" fill="#52606d">cat.872</text>
+<circle cx="736.0" cy="255.2" r="6" fill="#c0392b" fill-opacity="0.8"><title>cat.882: 1000 queries, L2=0.1135</title></circle>
+<text x="745.0" y="247.2" font-family="sans-serif" font-size="9" fill="#52606d">cat.882</text>
+<circle cx="736.0" cy="246.4" r="6" fill="#c0392b" fill-opacity="0.8"><title>cat.893: 1000 queries, L2=0.1219</title></circle>
+<text x="745.0" y="238.4" font-family="sans-serif" font-size="9" fill="#52606d">cat.893</text>
+<circle cx="736.0" cy="250.0" r="6" fill="#c0392b" fill-opacity="0.8"><title>cat.899: 1000 queries, L2=0.1185</title></circle>
+<text x="745.0" y="242.0" font-family="sans-serif" font-size="9" fill="#52606d">cat.899</text>
+<circle cx="736.0" cy="248.5" r="6" fill="#c0392b" fill-opacity="0.8"><title>cat.90: 1000 queries, L2=0.1199</title></circle>
+<text x="745.0" y="240.5" font-family="sans-serif" font-size="9" fill="#52606d">cat.90</text>
+<circle cx="736.0" cy="250.5" r="6" fill="#c0392b" fill-opacity="0.8"><title>cat.912: 1000 queries, L2=0.1180</title></circle>
+<text x="745.0" y="242.5" font-family="sans-serif" font-size="9" fill="#52606d">cat.912</text>
+<circle cx="736.0" cy="191.2" r="6" fill="#c0392b" fill-opacity="0.8"><title>cat.921: 1000 queries, L2=0.1747</title></circle>
+<text x="745.0" y="183.2" font-family="sans-serif" font-size="9" fill="#52606d">cat.921</text>
+<circle cx="736.0" cy="281.2" r="6" fill="#c0392b" fill-opacity="0.8"><title>cat.924: 1000 queries, L2=0.0887</title></circle>
+<text x="745.0" y="273.2" font-family="sans-serif" font-size="9" fill="#52606d">cat.924</text>
+<circle cx="736.0" cy="276.3" r="6" fill="#c0392b" fill-opacity="0.8"><title>cat.926: 1000 queries, L2=0.0933</title></circle>
+<text x="745.0" y="268.3" font-family="sans-serif" font-size="9" fill="#52606d">cat.926</text>
+<circle cx="736.0" cy="189.6" r="6" fill="#c0392b" fill-opacity="0.8"><title>cat.930: 1000 queries, L2=0.1762</title></circle>
+<text x="745.0" y="181.6" font-family="sans-serif" font-size="9" fill="#52606d">cat.930</text>
+<circle cx="736.0" cy="279.6" r="6" fill="#c0392b" fill-opacity="0.8"><title>cat.945: 1000 queries, L2=0.0902</title></circle>
+<text x="745.0" y="271.6" font-family="sans-serif" font-size="9" fill="#52606d">cat.945</text>
+<circle cx="736.0" cy="287.1" r="6" fill="#c0392b" fill-opacity="0.8"><title>cat.946: 1000 queries, L2=0.0830</title></circle>
+<text x="745.0" y="279.1" font-family="sans-serif" font-size="9" fill="#52606d">cat.946</text>
+<circle cx="736.0" cy="229.1" r="6" fill="#c0392b" fill-opacity="0.8"><title>cat.951: 1000 queries, L2=0.1384</title></circle>
+<text x="745.0" y="221.1" font-family="sans-serif" font-size="9" fill="#52606d">cat.951</text>
+<circle cx="736.0" cy="253.8" r="6" fill="#c0392b" fill-opacity="0.8"><title>cat.956: 1000 queries, L2=0.1149</title></circle>
+<text x="745.0" y="245.8" font-family="sans-serif" font-size="9" fill="#52606d">cat.956</text>
+<circle cx="736.0" cy="239.4" r="6" fill="#c0392b" fill-opacity="0.8"><title>cat.959: 1000 queries, L2=0.1286</title></circle>
+<text x="745.0" y="231.4" font-family="sans-serif" font-size="9" fill="#52606d">cat.959</text>
+<circle cx="736.0" cy="244.2" r="6" fill="#c0392b" fill-opacity="0.8"><title>cat.961: 1000 queries, L2=0.1240</title></circle>
+<text x="745.0" y="236.2" font-family="sans-serif" font-size="9" fill="#52606d">cat.961</text>
+<circle cx="736.0" cy="280.3" r="6" fill="#c0392b" fill-opacity="0.8"><title>cat.967: 1000 queries, L2=0.0896</title></circle>
+<text x="745.0" y="272.3" font-family="sans-serif" font-size="9" fill="#52606d">cat.967</text>
+<circle cx="736.0" cy="198.5" r="6" fill="#c0392b" fill-opacity="0.8"><title>cat.98: 1000 queries, L2=0.1676</title></circle>
+<text x="745.0" y="190.5" font-family="sans-serif" font-size="9" fill="#52606d">cat.98</text>
+<circle cx="736.0" cy="280.0" r="6" fill="#c0392b" fill-opacity="0.8"><title>cat.996: 1000 queries, L2=0.0898</title></circle>
+<text x="745.0" y="272.0" font-family="sans-serif" font-size="9" fill="#52606d">cat.996</text>
 <text x="401.0" y="426" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#52606d">oracle queries</text>
 <text x="14" y="217.0" text-anchor="middle" transform="rotate(-90 14 217.0)" font-family="sans-serif" font-size="12" fill="#52606d">normalized L2</text>
 </svg>
