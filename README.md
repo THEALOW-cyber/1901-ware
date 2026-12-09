@@ -3,22 +3,17 @@
 本仓库包含项目中 **B 部分（黑盒攻击）** 的完整实现：一个只依赖硬标签的
 Boundary Attack、逐图结果与查询统计、攻击成功案例、以及论文式方法章节。
 
-> **当前状态：A 的全部交付已到位，真实攻击已跑通。**
-> A 交付：ResNet-18 权重 `weights/best.pt`、固定划分 `splits/`（38/8/8，seed 42）、
-> 干净指标 `runs/baseline/metrics.json`，以及此前的 54 张训练集图片。
-> B 按权重还原了模型定义（`model/resnet18.py`）、封装了 `predict_fn`
-> （`model/model_wrapper.py`），并把测试划分的 8 张图导出到 `data/test/`。
-> `results/` 与 `report/figures/` 已是**真实模型**上的结果；demo 结果备份在
-> `results_demo/`。
+> **当前状态：A 已重训模型，全部交付到位，B 已在新模型上跑通真实攻击。**
+> A 交付：训练代码（`training/a_scripts/` 的 clean/split/train_cnn.py）、
+> 重训权重 `weights/best.pt`（迁移学习 + 冻结 backbone，224×224）、
+> 固定划分 `splits/`（38/8/8，seed 42）、干净指标 `runs/baseline/metrics.json`。
+> **新模型 test_acc = 1.0**（旧基线 0.5 已备份到 `archive/baseline_0.5/`）。
+> B 已独立复现 1.0（val 8/8、test 8/8），把 `predict_fn` 对齐到新预处理
+> （224 + ImageNet 归一化），并据此重跑攻击、刷新 `results/`。
 >
-> ⚠ **重要**：A 的模型在测试集上干净准确率只有 **0.5**（8 张 4 对 4 错），
-> 与验证集 0.875 差距很大。已独立复现并诊断（三划分 0.632/0.875/0.5，预测不塌缩，
-> 属小样本高方差），详见 `docs/NOTES_test_acc.md`。B 侧默认接受 0.5 为基线如实报告。
->
-> 🔧 **重训方案已备好**：`training/` 放了可复现的迁移学习训练脚本（补 A 缺失的训练代码）。
-> B 自检验证：同样 38 张图，test_acc 可从 0.5 提到 **0.875**（数据见 `training/validation_run/`）。
-> 若三人决定重来，由 **A 执行**该脚本产出新权重，再替换 `weights/best.pt` 并让 B/C 同步重跑。
-> 详见 `training/README.md`。
+> 早期 0.5 基线的分析与诊断保留在 `docs/NOTES_test_acc.md` 与
+> `archive/baseline_0.5/`，作为"发现基线问题→重训→升级"这条工作链的证据。
+> demo 结果备份在 `results_demo/` / `report/figures_demo/`。
 
 ## 目录结构
 
@@ -30,12 +25,12 @@ Boundary Attack、逐图结果与查询统计、攻击成功案例、以及论�
 │   ├── attack_config.json         真实实验配置（当前）
 │   └── attack_config_demo.json    demo 配置（备份）
 ├── weights/
-│   └── best.pt                    A 的 ResNet-18 权重（43MB）
+│   └── best.pt                    A 重训后的 ResNet-18 权重（43MB，test_acc=1.0）
 ├── splits/                        A 的固定划分 train/val/test.csv + split_manifest.json
-├── runs/baseline/metrics.json     A 的干净指标
+├── runs/baseline/metrics.json     新模型干净指标（test_acc=1.0）
 ├── model/
-│   ├── resnet18.py                按权重还原的模型定义
-│   └── model_wrapper.py           ★ predict_fn（A→B 接口实现）
+│   ├── resnet18.py                ResNet-18 模型定义
+│   └── model_wrapper.py           ★ predict_fn（224 + ImageNet 归一化）
 ├── src/
 │   ├── interface.py               ★ A→B 预测接口契约（必读）
 │   ├── boundary_attack.py         ★ label-only Boundary Attack 核心算法
@@ -45,12 +40,16 @@ Boundary Attack、逐图结果与查询统计、攻击成功案例、以及论�
 │   └── visualize.py                结果图（SVG 图表 + 成功案例 PNG）
 ├── scripts/
 │   └── run_attack.py              ★ 端到端主入口
-├── training/                      A 的基线重训方案（补 A 缺失的训练代码）
-│   ├── README.md                  给 A 的说明：为何重训 / 怎么跑 / B-C 衔接
-│   └── train_baseline.py          迁移学习 + 数据增强 + 两阶段微调
+├── training/
+│   ├── a_scripts/                 ★ A 的原始脚本：clean.py / split.py / train_cnn.py
+│   ├── README.md                  重训方案说明与 B-C 衔接
+│   ├── train_baseline.py          B 备用的迁移学习脚本（未被采用）
+│   └── validation_run/            B 备用脚本的自检数据（0.5→0.875 验证）
+├── archive/
+│   └── baseline_0.5/              ★ 旧基线留痕：0.5 权重 + 结果 + 当时报告
 ├── docs/
 │   ├── interface_contract.md      给 A 的接口说明：A 需要交付什么
-│   ├── NOTES_test_acc.md          ★ test_acc=0.5 问题分析与全项目影响
+│   ├── NOTES_test_acc.md          ★ 旧基线 0.5 的诊断记录与重训前后对比
 │   └── data_provenance/           A 的数据清洗元数据（可复现证据）
 ├── report/
 │   ├── B_attack_method.md         ★ B 负责的论文式报告章节
@@ -104,12 +103,12 @@ PYTHONPATH=. python scripts/run_attack.py --config configs/attack_config_demo.js
 
 ### A 的模型如何接进来的
 
-A 只交了权重、没交训练代码。B 按权重键名还原出标准 torchvision ResNet-18
-（`model/resnet18.py`，`load_state_dict(strict=True)` 全部键匹配），
-并在 `model/model_wrapper.py` 封装成符合契约的 `predict_fn`：
-输入 NHWC float32 [0,1]，预处理为 $[0,1]\to[-1,1]$，输出整数硬标签。
-该预处理经复现 val=0.875 验证与 A 一致。接口契约见
-[`docs/interface_contract.md`](docs/interface_contract.md)。
+A 这次交齐了训练代码（`training/a_scripts/train_cnn.py`），模型是
+ImageNet 预训练 + 冻结 backbone 的标准 torchvision ResNet-18，输入 224×224，
+归一化用 ImageNet mean/std。B 在 `model/model_wrapper.py` 封装成符合契约的
+`predict_fn`：输入 NHWC float32 [0,1]，内部做 ImageNet 归一化，输出整数硬标签。
+用 B 自己的接口在测试集上复现出 **8/8 = 1.0**，与 A 的报告一致，证明预处理对齐。
+接口契约见 [`docs/interface_contract.md`](docs/interface_contract.md)。
 
 ### 评估方法
 

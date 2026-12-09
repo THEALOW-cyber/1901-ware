@@ -131,6 +131,14 @@ def main() -> None:
     # success rate.  We still record it (evaluable=0) for transparency.
     all_batch = np.stack(images)
     orig_preds = np.asarray(predict_fn(all_batch))
+
+    # Init references: one real image per predicted class, used as the starting
+    # point when pure-noise initialisation fails (strong/biased models can
+    # classify every OOD image as a single class).  Index by predicted label.
+    ref_by_class: dict[int, np.ndarray] = {}
+    for img, pr in zip(images, orig_preds):
+        ref_by_class.setdefault(int(pr), img)
+
     for idx, (image, label, image_id) in enumerate(zip(images, labels, ids)):
         orig_pred = int(orig_preds[idx])
         evaluable = orig_pred == int(label)
@@ -152,7 +160,12 @@ def main() -> None:
             )
         else:
             # Attack target = the model's clean prediction (== true label here).
-            result = attack.attack(image, orig_pred, image_id, seed_offset=idx)
+            # Reference = a real image of the opposite class, for robust init.
+            opposite = 1 - orig_pred
+            ref = ref_by_class.get(opposite)
+            result = attack.attack(
+                image, orig_pred, image_id, seed_offset=idx, init_reference=ref
+            )
             result.orig_pred = orig_pred
             result.evaluable = True
         row = result.as_row()

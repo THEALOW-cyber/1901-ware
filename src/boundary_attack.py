@@ -131,12 +131,23 @@ class BoundaryAttack:
         return self._last_label
 
     def _initialize(
-        self, original: np.ndarray, true_label: int
+        self,
+        original: np.ndarray,
+        true_label: int,
+        init_reference: Optional[np.ndarray] = None,
     ) -> Optional[np.ndarray]:
         """Find a starting point the model misclassifies.
 
-        First try noise added to the original; if that fails, try pure random
-        images (which are often out-of-distribution and misclassified).
+        Tries, in order:
+          1. noise added to the original (with growing scale),
+          2. pure random images (often out-of-distribution),
+          3. a real image of the OTHER class (`init_reference`), if provided.
+
+        Step 3 matters for strong / biased models: a frozen-backbone classifier
+        can label every random or OOD image as one class, making pure-noise
+        initialisation impossible for the other class.  Starting from a genuine
+        opposite-class sample is the standard Boundary Attack initialisation and
+        is valid under label-only (the attacker may query any image).
         """
         scale = self.init_noise
         for _ in range(15):
@@ -149,7 +160,7 @@ class BoundaryAttack:
             if self._label(candidate) != true_label:
                 return candidate
             scale *= 1.2
-        # Fallback: pure random images.
+        # Fallback 1: pure random images.
         for _ in range(15):
             if self._queries >= self.max_queries:
                 return None
@@ -158,10 +169,25 @@ class BoundaryAttack:
             )
             if self._label(candidate) != true_label:
                 return candidate
+        # Fallback 2: a real opposite-class reference image, with tiny jitter.
+        if init_reference is not None:
+            ref = np.asarray(init_reference, dtype=np.float32)
+            for _ in range(20):
+                if self._queries >= self.max_queries:
+                    return None
+                jitter = self._rng.normal(0.0, 0.02, size=ref.shape).astype(np.float32)
+                candidate = np.clip(ref + jitter, 0.0, 1.0)
+                if self._label(candidate) != true_label:
+                    return candidate
         return None
 
     def attack(
-        self, image: np.ndarray, true_label: int, image_id: str, seed_offset: int = 0
+        self,
+        image: np.ndarray,
+        true_label: int,
+        image_id: str,
+        seed_offset: int = 0,
+        init_reference: Optional[np.ndarray] = None,
     ) -> AttackResult:
         """Attack a single image.
 
@@ -170,13 +196,15 @@ class BoundaryAttack:
             true_label: the image's ground-truth / original predicted label.
             image_id: identifier written into the results table.
             seed_offset: usually the image index, keeps runs reproducible.
+            init_reference: optional real image of the opposite class, used to
+                initialise when pure-noise initialisation fails (see _initialize).
         """
         original = np.asarray(image, dtype=np.float32)
         self._rng = np.random.default_rng(self.seed + seed_offset)
         self._queries = 0
         start = time.time()
 
-        adv = self._initialize(original, true_label)
+        adv = self._initialize(original, true_label, init_reference)
         init_queries = self._queries
         if adv is None:
             return AttackResult(

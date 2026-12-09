@@ -2,7 +2,7 @@
   "dataset": {
     "mode": "real",
     "test_root": "data/test",
-    "image_size": [128, 128],
+    "image_size": [224, 224],
     "limit": null,
     "n_demo_per_class": 6,
     "seed": 7
