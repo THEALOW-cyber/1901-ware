@@ -97,11 +97,15 @@ B 对 C 的交付是**可直接使用的对抗样本**（`results/adversarial_bu
 float32，按 `ids` 对齐，配 `scripts/load_adversarial_bundle.py` 一行加载）与
 `results/per_image_results.csv`、`results/summary.json`。交接说明见 `docs/HANDOFF_to_C.md`。
 
-**归属风险（建议当面确认）**：PPT p2 把 p11–14（"Attack table, baseline, results, ensemble"）
+**归属风险（已确认，按 C 负责处理）**：PPT p2 把 p11–14（"Attack table, baseline, results, ensemble"）
 划给 Member B，p15 又把 "CNN/ResNet/VGG training + ensemble" 写在 B 名下，而当前三人分工是
-C 负责防御与综合评估。两套口径不能同时成立。若沿用 PPT 的说法，期末答辩中 B 需要展示
-集成分防御的结果；若沿用当前分工，则由 C 出矩阵、B 只出攻击侧。**建议三人现在就定下来**，
-因为 3 模型集成需要额外训练 CNN 与 VGG，不是临场能补的。
+C 负责防御与综合评估。两套口径不能同时成立。
+
+> **决定（2026-12-09）**：沿用三人现有分工——**防御、3 模型集成与攻击-防御矩阵归 C**，
+> B 只交付攻击侧（对抗样本、逐图指标、方法论章节）。B 不再补做集成实验。
+> 若答辩被按 PPT 页码追问，统一回答"ensemble 归 C，结果由 C 汇总"。
+> 注意前置条件：仓库中只存在 A 交付的 ResNet-18，**CNN 与 VGG 尚未训练**，
+> 需由 C 自行训练，不是临场能补的工作。
 
 ## 4. PPT 自身矛盾（不据此修改仓库）
 
