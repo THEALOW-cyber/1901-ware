@@ -5,7 +5,7 @@
     "val": 0.15,
     "test": 0.15
   },
-  "source_csv": "C:\\Users\\11238\\source\\repos\\output\\clean_index.csv",
+  "source_csv": "output/clean_index.csv",
   "counts": {
     "train": 1438,
     "val": 308,
