@@ -23,10 +23,11 @@
     "seed": 0
   },
   "output": {
-    "results_csv": "results/per_image_results.csv",
-    "summary_json": "results/summary.json",
-    "figures_dir": "report/figures",
-    "success_dir": "results/success_cases",
-    "max_success_cases": 6
+    "results_csv": "results_demo/per_image_results.csv",
+    "summary_json": "results_demo/summary.json",
+    "figures_dir": "report/figures_demo",
+    "success_dir": "results_demo/success_cases",
+    "max_success_cases": 6,
+    "adversarial_bundle": "results_demo/adversarial_examples.npz"
   }
 }

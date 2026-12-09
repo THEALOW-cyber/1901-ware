@@ -116,6 +116,36 @@ def summarize(results: list[dict], is_demo: bool) -> dict:
     }
 
 
+def export_adversarial_bundle(
+    bundle: list[tuple[str, np.ndarray, np.ndarray, int, int]], path: Path
+) -> None:
+    """Save ALL successful attacks as raw float32 arrays for part C.
+
+    PNGs are uint8-quantised and only a few are kept for display; this bundle
+    preserves the exact adversarial images the attack produced, with their
+    clean counterparts and labels, so defence evaluation needs no re-run.
+    """
+    if not bundle:
+        return
+    ids = [b[0] for b in bundle]
+    clean = np.stack([b[1] for b in bundle]).astype(np.float32)       # (N,H,W,3)
+    adv = np.stack([b[2] for b in bundle]).astype(np.float32)         # (N,H,W,3)
+    true_labels = np.asarray([b[3] for b in bundle], dtype=np.int64)
+    target_labels = np.asarray([b[4] for b in bundle], dtype=np.int64)
+    np.savez_compressed(
+        path,
+        ids=np.asarray(ids),
+        clean=clean,
+        adversarial=adv,
+        true_labels=true_labels,
+        target_labels=target_labels,
+        note=np.asarray(
+            "NHWC float32 [0,1]; clean/adversarial aligned row-wise with ids",
+            dtype=object,
+        ),
+    )
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
@@ -146,6 +176,10 @@ def main() -> None:
     attack = BoundaryAttack(predict_fn=predict_fn, **cfg["attack"])
     results: list[dict] = []
     pairs: list[tuple[str, np.ndarray, np.ndarray]] = []
+    # Every successful attack (not just the first few shown in the figure) is
+    # exported as float32 arrays so part C can run defence evaluation without
+    # relying on quantised PNGs or re-running the attack.
+    adv_bundle: list[tuple[str, np.ndarray, np.ndarray, int, int]] = []
 
     print(f"mode={'DEMO' if is_demo else 'REAL'} | images={len(images)}")
     # Standard adversarial-attack protocol: only attack samples the model
@@ -207,6 +241,15 @@ def main() -> None:
             f"{('success=' + str(result.success) + ' queries=' + str(result.queries) + ' l2_norm=' + format(result.l2_normalized, '.4f')) if evaluable else ''}"
         )
         if evaluable and result.success and result.best_adversarial is not None:
+            adv_bundle.append(
+                (
+                    image_id,
+                    np.asarray(image, dtype=np.float32),
+                    np.asarray(result.best_adversarial, dtype=np.float32),
+                    int(label),
+                    int(result.target_label),
+                )
+            )
             if len(pairs) < int(out_cfg["max_success_cases"]):
                 pairs.append((image_id, image, result.best_adversarial))
 
@@ -236,9 +279,13 @@ def main() -> None:
             save_image(original, success_dir / f"{name}_original.png")
             save_image(adversarial, success_dir / f"{name}_adversarial.png")
 
+    bundle_path = resolve(out_cfg["adversarial_bundle"])
+    export_adversarial_bundle(adv_bundle, bundle_path)
+
     print(f"\nsummary: {json_path}")
     print(f"results: {csv_path}")
     print(f"figures: {figures_dir}")
+    print(f"adversarial bundle (for C): {bundle_path}")
     if is_demo:
         print("WARNING: DEMO numbers only. Replace the model with A's checkpoint "
               "before writing experimental results.")

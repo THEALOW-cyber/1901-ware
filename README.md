@@ -49,15 +49,17 @@ Boundary Attack、逐图结果与查询统计、攻击成功案例、以及论�
 │   └── baseline_0.5/              ★ 旧基线留痕：0.5 权重 + 结果 + 当时报告
 ├── docs/
 │   ├── interface_contract.md      给 A 的接口说明：A 需要交付什么
+│   ├── HANDOFF_to_C.md            ★ 给 C 的交接说明（对抗样本 + 评估协议）
 │   ├── NOTES_test_acc.md          ★ 旧基线 0.5 的诊断记录与重训前后对比
 │   └── data_provenance/           A 的数据清洗元数据（可复现证据）
 ├── report/
 │   ├── B_attack_method.md         ★ B 负责的论文式报告章节
 │   └── figures/                    结果图（demo，运行后生成）
 ├── results/
+│   ├── adversarial_examples.npz   ★ 给 C 的对抗样本（8 张原图+对抗图，float32）
 │   ├── per_image_results.csv      逐图结果表
 │   ├── summary.json               汇总指标
-│   └── success_cases/             攻击成功案例（原图 / 对抗图 / 差异）
+│   └── success_cases/             攻击成功案例（原图 / 对抗图 / 差异，展示用）
 ├── data/
 │   ├── train/                     A 提供的训练集（54 张 + manifest.csv）
 │   └── test/                      固定测试集 8 张（按 splits/test.csv 导出）
@@ -127,7 +129,9 @@ $y^\ast$（对 violating/狗图即 normal/猫，对应 PPT 的 dodging 目标）
 
 - **A** 提供：CNN 权重、固定测试划分、硬标签预测接口。
 - **B（本仓库）** 提供：攻击代码、逐图结果表、成功案例、攻击方法章节。
-- **C** 需要：从 `results/` 取对抗样本，用于「防御前后」对比；综合指标与图由 C 汇总。
+- **C** 直接读 `results/adversarial_examples.npz`（8 张原图+对抗样本，float32，
+  NHWC [0,1]，按 ids 对齐）做「防御前后」对比即可，**无需改动 B 的代码**；
+  完整交接说明见 [`docs/HANDOFF_to_C.md`](docs/HANDOFF_to_C.md)。综合指标与图由 C 汇总。
 
 报告写作分工：A 写数据与模型，B 写攻击方法（本仓库 `report/`），C 写防御与综合评估，
 最后由 C 统一格式，三人共同检查结论。

@@ -27,6 +27,7 @@
     "summary_json": "results/summary.json",
     "figures_dir": "report/figures",
     "success_dir": "results/success_cases",
-    "max_success_cases": 6
+    "max_success_cases": 6,
+    "adversarial_bundle": "results/adversarial_examples.npz"
   }
 }
