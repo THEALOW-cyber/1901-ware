@@ -1,0 +1,88 @@
+{
+  "note": "C 防御评估结果；对抗训练仅冒烟自检未运行，见 defense/adversarial_training.py",
+  "baseline_test_acc": 0.9805,
+  "num_adv": 301,
+  "num_dodging": 151,
+  "results": [
+    {
+      "defense": "baseline",
+      "clean_acc": 1.0,
+      "bypass_rate": 1.0,
+      "recovered_rate": 0.0,
+      "bypass_rate_dodging": 1.0,
+      "recovered_rate_dodging": 0.0,
+      "elapsed_sec": 5.6,
+      "clean_acc_307": 0.9805
+    },
+    {
+      "defense": "jpeg_q90",
+      "clean_acc": 1.0,
+      "bypass_rate": 0.0498,
+      "recovered_rate": 0.9502,
+      "bypass_rate_dodging": 0.0861,
+      "recovered_rate_dodging": 0.9139,
+      "elapsed_sec": 6.4,
+      "clean_acc_307": 0.9805
+    },
+    {
+      "defense": "jpeg_q75",
+      "clean_acc": 0.9934,
+      "bypass_rate": 0.0797,
+      "recovered_rate": 0.9203,
+      "bypass_rate_dodging": 0.1192,
+      "recovered_rate_dodging": 0.8808,
+      "elapsed_sec": 6.4,
+      "clean_acc_307": 0.9772
+    },
+    {
+      "defense": "jpeg_q50",
+      "clean_acc": 0.9934,
+      "bypass_rate": 0.1528,
+      "recovered_rate": 0.8472,
+      "bypass_rate_dodging": 0.2053,
+      "recovered_rate_dodging": 0.7947,
+      "elapsed_sec": 6.4,
+      "clean_acc_307": 0.9772
+    },
+    {
+      "defense": "jpeg_q30",
+      "clean_acc": 0.9801,
+      "bypass_rate": 0.1728,
+      "recovered_rate": 0.8272,
+      "bypass_rate_dodging": 0.1589,
+      "recovered_rate_dodging": 0.8411,
+      "elapsed_sec": 6.6,
+      "clean_acc_307": 0.9642
+    },
+    {
+      "defense": "median_k3",
+      "clean_acc": 0.9934,
+      "bypass_rate": 0.2492,
+      "recovered_rate": 0.7508,
+      "bypass_rate_dodging": 0.4238,
+      "recovered_rate_dodging": 0.5762,
+      "elapsed_sec": 10.7,
+      "clean_acc_307": 0.9772
+    },
+    {
+      "defense": "median_k5",
+      "clean_acc": 0.9568,
+      "bypass_rate": 0.3854,
+      "recovered_rate": 0.6146,
+      "bypass_rate_dodging": 0.543,
+      "recovered_rate_dodging": 0.457,
+      "elapsed_sec": 23.0,
+      "clean_acc_307": 0.9479
+    },
+    {
+      "defense": "tta",
+      "clean_acc": 1.0,
+      "bypass_rate": 0.0897,
+      "recovered_rate": 0.9103,
+      "bypass_rate_dodging": 0.1722,
+      "recovered_rate_dodging": 0.8278,
+      "elapsed_sec": 84.8,
+      "clean_acc_307": 0.9837
+    }
+  ]
+}
