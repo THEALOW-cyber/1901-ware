@@ -52,6 +52,7 @@ Boundary Attack、逐图结果与查询统计、攻击成功案例、以及论�
 ├── docs/
 │   ├── interface_contract.md      给 A 的接口说明：A 需要交付什么
 │   ├── PPT_alignment.md           ★ 与期中 PPT 逐页对照：哪些对齐、哪些是差距、哪些属 C
+│   ├── PRESENTATION_GUIDE.md      ★ 结项展示指南：现场跑什么、展示哪些图、怎么讲
 │   ├── HANDOFF_to_C.md            ★ 给 C 的交接说明（对抗样本 + 评估协议）
 │   ├── NOTES_test_acc.md          ★ 旧基线 0.5 的诊断记录与重训前后对比
 │   └── data_provenance/           A 的数据清洗元数据（可复现证据）
@@ -97,6 +98,13 @@ PYTHONPATH=. python -m pytest tests/ -q        # 可选：自检
 
 ```bash
 PYTHONPATH=. python scripts/run_attack.py --config configs/attack_config.json
+```
+
+**现场演示用**（真实模型 + 真实狗图，只跑 6 张，约 1 分钟，产物写入独立的
+`results_live/`，不污染正式结果）：
+
+```bash
+PYTHONPATH=. python scripts/run_attack.py --config configs/attack_config_live.json
 ```
 
 要跑回 demo（合成数据 + 占位模型），切换到备份配置：

@@ -1,0 +1,177 @@
+{
+  "data_source": "REAL_TEST_SET",
+  "warning": null,
+  "goal": "targeted evasion / dodging (violating->normal)",
+  "num_images_total": 6,
+  "num_images_evaluated": 6,
+  "num_images_skipped": 0,
+  "skipped_ids": [],
+  "clean_accuracy_on_this_split": 1.0,
+  "num_success": 6,
+  "attack_success_rate": 1.0,
+  "queries": {
+    "count": 6,
+    "mean": 1000.0,
+    "median": 1000.0,
+    "min": 1000.0,
+    "max": 1000.0
+  },
+  "successful_queries": {
+    "count": 6,
+    "mean": 1000.0,
+    "median": 1000.0,
+    "min": 1000.0,
+    "max": 1000.0
+  },
+  "l2_normalized": {
+    "count": 6,
+    "mean": 0.140429,
+    "median": 0.148607,
+    "min": 0.069526,
+    "max": 0.2075
+  },
+  "linf": {
+    "count": 6,
+    "mean": 0.403336,
+    "median": 0.431161,
+    "min": 0.195594,
+    "max": 0.589151
+  },
+  "dodging": {
+    "num_images": 6,
+    "num_success": 6,
+    "attack_success_rate": 1.0,
+    "queries": {
+      "count": 6,
+      "mean": 1000.0,
+      "median": 1000.0,
+      "min": 1000.0,
+      "max": 1000.0
+    },
+    "successful_queries": {
+      "count": 6,
+      "mean": 1000.0,
+      "median": 1000.0,
+      "min": 1000.0,
+      "max": 1000.0
+    },
+    "l2_normalized": {
+      "count": 6,
+      "mean": 0.140429,
+      "median": 0.148607,
+      "min": 0.069526,
+      "max": 0.2075
+    },
+    "linf": {
+      "count": 6,
+      "mean": 0.403336,
+      "median": 0.431161,
+      "min": 0.195594,
+      "max": 0.589151
+    }
+  },
+  "per_image": [
+    {
+      "image_id": "dog.1",
+      "true_label": 1,
+      "orig_pred": 1,
+      "evaluable": 1,
+      "target_label": 0,
+      "adversarial_label": 0,
+      "success": 1,
+      "queries": 1000,
+      "init_queries": 1,
+      "iterations": 93,
+      "elapsed_seconds": 11.7695,
+      "l2": 70.422129,
+      "l2_normalized": 0.18151,
+      "linf": 0.523642,
+      "l0": 150521
+    },
+    {
+      "image_id": "dog.104",
+      "true_label": 1,
+      "orig_pred": 1,
+      "evaluable": 1,
+      "target_label": 0,
+      "adversarial_label": 0,
+      "success": 1,
+      "queries": 1000,
+      "init_queries": 1,
+      "iterations": 93,
+      "elapsed_seconds": 11.7219,
+      "l2": 80.505656,
+      "l2_normalized": 0.2075,
+      "linf": 0.589151,
+      "l0": 150528
+    },
+    {
+      "image_id": "dog.106",
+      "true_label": 1,
+      "orig_pred": 1,
+      "evaluable": 1,
+      "target_label": 0,
+      "adversarial_label": 0,
+      "success": 1,
+      "queries": 1000,
+      "init_queries": 1,
+      "iterations": 95,
+      "elapsed_seconds": 11.9638,
+      "l2": 28.226982,
+      "l2_normalized": 0.072754,
+      "linf": 0.210667,
+      "l0": 150506
+    },
+    {
+      "image_id": "dog.133",
+      "true_label": 1,
+      "orig_pred": 1,
+      "evaluable": 1,
+      "target_label": 0,
+      "adversarial_label": 0,
+      "success": 1,
+      "queries": 1000,
+      "init_queries": 1,
+      "iterations": 90,
+      "elapsed_seconds": 11.8006,
+      "l2": 75.881492,
+      "l2_normalized": 0.195581,
+      "linf": 0.562284,
+      "l0": 150473
+    },
+    {
+      "image_id": "dog.138",
+      "true_label": 1,
+      "orig_pred": 1,
+      "evaluable": 1,
+      "target_label": 0,
+      "adversarial_label": 0,
+      "success": 1,
+      "queries": 1000,
+      "init_queries": 1,
+      "iterations": 94,
+      "elapsed_seconds": 11.4648,
+      "l2": 26.974567,
+      "l2_normalized": 0.069526,
+      "linf": 0.195594,
+      "l0": 150385
+    },
+    {
+      "image_id": "dog.139",
+      "true_label": 1,
+      "orig_pred": 1,
+      "evaluable": 1,
+      "target_label": 0,
+      "adversarial_label": 0,
+      "success": 1,
+      "queries": 1000,
+      "init_queries": 1,
+      "iterations": 95,
+      "elapsed_seconds": 11.458,
+      "l2": 44.890461,
+      "l2_normalized": 0.115703,
+      "linf": 0.338679,
+      "l0": 150402
+    }
+  ]
+}
