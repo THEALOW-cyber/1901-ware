@@ -1,0 +1,17 @@
+{
+  "seed": 123,
+  "epochs_run": 19,
+  "best_epoch": 11,
+  "best_val_acc": 0.9935,
+  "test_loss": 0.0623,
+  "test_acc": 0.9805,
+  "train_size": 1438,
+  "val_size": 308,
+  "test_size": 307,
+  "batch_size": 64,
+  "lr": 0.001,
+  "freeze_backbone": true,
+  "device": "cuda:0",
+  "torch": "2.11.0+cu128",
+  "elapsed_sec": 183.2
+}

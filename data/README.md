@@ -6,7 +6,8 @@ A 最终交付的完整猫狗数据集（清洗后 **2053 张**），训练/验�
 ## 数据来源与清洗
 
 A 的原始包（微信 `repos.zip`）含 2054 张 raw 图（`raw/train/猫`、`raw/train/狗`）。
-清洗结果（`docs/data_provenance/` 保留了早期清单，最终以 A 的 `clean_report.json` 为准）：
+清洗结果（最终版清单与报告在 `docs/data_provenance/clean_report.json`；
+早期 54 张版已归档到 `archive/subset_54/data_provenance/`）：
 
 | 项 | 值 |
 |---|---|

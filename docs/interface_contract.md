@@ -68,7 +68,8 @@ images/0002.jpg,1
 - [x] 干净指标 — `runs/baseline/metrics.json`（best_val_acc=0.9968，test_acc=0.9805）
 
 > 交付时间线：A 先后发来多批材料。早期 54 张子集与清洗元数据
-> （见 `docs/data_provenance/`）、随后的权重/划分/测试集，最终交付完整数据集
+> （归档于 `archive/subset_54/`，最终版清洗元数据在 `docs/data_provenance/`）、
+> 随后的权重/划分/测试集，最终交付完整数据集
 > （2054 raw → 清洗 2053）、三个 seed 的微调权重与训练代码。B 用标准 torchvision
 > ResNet-18 加载权重（与手写实现 307/307 预测一致），把 A 的 eval 预处理
 > `Resize(255)+CenterCrop(224)` 离线固化到 `data/test/`，据此复现 test_acc

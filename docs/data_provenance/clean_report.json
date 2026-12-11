@@ -1,0 +1,14 @@
+{
+  "raw_total": 2054,
+  "removed_corrupt": 0,
+  "removed_duplicate_md5": 0,
+  "removed_duplicate_phash": 1,
+  "removed_duplicate_total": 1,
+  "label_fixed": 0,
+  "final_total": 2053,
+  "class_counts": {
+    "1": 1025,
+    "0": 1028
+  },
+  "balance_ratio": 0.9971
+}

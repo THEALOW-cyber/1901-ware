@@ -1,0 +1,37 @@
+epoch 01 | train_loss 0.4477 acc 0.8046 | val_loss 0.2331 acc 0.9221
+epoch 02 | train_loss 0.1895 acc 0.9395 | val_loss 0.1529 acc 0.9545
+epoch 03 | train_loss 0.1527 acc 0.9485 | val_loss 0.1275 acc 0.9610
+epoch 04 | train_loss 0.1343 acc 0.9562 | val_loss 0.1130 acc 0.9610
+epoch 05 | train_loss 0.1256 acc 0.9597 | val_loss 0.0987 acc 0.9740
+epoch 06 | train_loss 0.0977 acc 0.9680 | val_loss 0.0880 acc 0.9740
+epoch 07 | train_loss 0.1078 acc 0.9597 | val_loss 0.0818 acc 0.9708
+epoch 08 | train_loss 0.0856 acc 0.9736 | val_loss 0.0795 acc 0.9773
+epoch 09 | train_loss 0.0868 acc 0.9708 | val_loss 0.0742 acc 0.9805
+epoch 10 | train_loss 0.0846 acc 0.9701 | val_loss 0.0714 acc 0.9740
+epoch 11 | train_loss 0.0781 acc 0.9777 | val_loss 0.0685 acc 0.9773
+epoch 12 | train_loss 0.0721 acc 0.9777 | val_loss 0.0693 acc 0.9740
+epoch 13 | train_loss 0.0791 acc 0.9673 | val_loss 0.0584 acc 0.9935
+epoch 14 | train_loss 0.0733 acc 0.9743 | val_loss 0.0615 acc 0.9805
+epoch 15 | train_loss 0.0714 acc 0.9743 | val_loss 0.0551 acc 0.9935
+epoch 16 | train_loss 0.0764 acc 0.9736 | val_loss 0.0554 acc 0.9935
+epoch 17 | train_loss 0.0742 acc 0.9673 | val_loss 0.0530 acc 0.9903
+epoch 18 | train_loss 0.0782 acc 0.9743 | val_loss 0.0518 acc 0.9935
+epoch 19 | train_loss 0.0790 acc 0.9687 | val_loss 0.0507 acc 0.9903
+epoch 20 | train_loss 0.0682 acc 0.9729 | val_loss 0.0552 acc 0.9773
+{
+  "seed": 2024,
+  "epochs_run": 20,
+  "best_epoch": 13,
+  "best_val_acc": 0.9935,
+  "test_loss": 0.0607,
+  "test_acc": 0.9805,
+  "train_size": 1438,
+  "val_size": 308,
+  "test_size": 307,
+  "batch_size": 64,
+  "lr": 0.001,
+  "freeze_backbone": true,
+  "device": "cuda:0",
+  "torch": "2.11.0+cu128",
+  "elapsed_sec": 184.7
+}

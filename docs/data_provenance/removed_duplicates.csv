@@ -1,1 +1,2 @@
-
+path,label,width,height,orig_mode,md5,phash,dup_of,dist,reason
+raw/train\狗\dog.74.jpg,1,500,367,RGB,0b1362f39de314ef763e9dd4d59f5a8e,ea63a59e946561ca,raw/train\狗\dog.180.jpg,0,phash_near_dup

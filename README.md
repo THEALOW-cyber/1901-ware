@@ -15,6 +15,21 @@ Boundary Attack、逐图结果与查询统计、攻击成功案例、以及论�
 > `archive/baseline_0.5/`、诊断链在 `docs/NOTES_test_acc.md`，
 > 作为"发现基线问题→重训→扩数据→升级"工作链的证据。demo 在 `results_demo/`。
 
+## 三方成果归属（先读这个，别弄混）
+
+A、B、C 的成果现在都在本仓库里，完整对照表见 **`docs/OWNERSHIP.md`**。速览：
+
+| 成员 | 负责 | 主要目录 | 原始交付 |
+|---|---|---|---|
+| **A** | 数据与基线模型 | `data/`、`splits/`、`weights/`、`runs/`、`training/a_scripts/`、`docs/data_provenance/` | 微信 `repos.zip`（脚本+权重与仓库 md5 一致，见归属表 §4） |
+| **B** | label-only 黑盒攻击 | `src/`、`scripts/`、`model/`、`configs/`、`results/`、`report/B_attack_method.md` | 基于 A 的测试集与权重生成 |
+| **C** | 防御与综合评估 | `defense/`、`report/C_defense_and_eval.md` | 读 A 权重 + B 对抗样本 |
+
+三者是同一条链：**A 出数据与模型 → B 在其上生成对抗样本 → C 用样本评估防御**。
+B / C 都只在 A 的**同一个** ResNet-18 上工作，没有另训 CNN / VGG，也没有三模型集成。
+早期 54 张的清洗清单已归档到 `archive/subset_54/data_provenance/`，
+`docs/data_provenance/` 现为最终版 2053 张——详见归属表 §5「容易弄混的四个点」。
+
 ## 目录结构
 
 ```
@@ -50,12 +65,13 @@ Boundary Attack、逐图结果与查询统计、攻击成功案例、以及论�
 │   ├── subset_54/                 ★ 早期 54 张子集留痕：权重 + 8 张测试图 + 结果
 │   └── baseline_0.5/              ★ 旧基线留痕：0.5 权重 + 结果 + 当时报告
 ├── docs/
+│   ├── OWNERSHIP.md               ★ A/B/C 成果归属总表（谁做了什么、md5 校验、易混点）
 │   ├── interface_contract.md      给 A 的接口说明：A 需要交付什么
 │   ├── PPT_alignment.md           ★ 与期中 PPT 逐页对照：哪些对齐、哪些是差距、哪些属 C
 │   ├── PRESENTATION_GUIDE.md      ★ 结项展示指南：现场跑什么、展示哪些图、怎么讲
 │   ├── HANDOFF_to_C.md            ★ 给 C 的交接说明（对抗样本 + 评估协议）
 │   ├── NOTES_test_acc.md          ★ 旧基线 0.5 的诊断记录与重训前后对比
-│   └── data_provenance/           A 的数据清洗元数据（可复现证据）
+│   └── data_provenance/           A 最终版 2053 张的清洗元数据（54 张旧版在 archive/subset_54/）
 ├── report/
 │   ├── B_attack_method.md         ★ B 负责的论文式报告章节
 │   └── figures/                    结果图（demo，运行后生成）
