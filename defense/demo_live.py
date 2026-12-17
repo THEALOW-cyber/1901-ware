@@ -5,10 +5,11 @@
     python defense/demo_live.py --image dog.1        # 换一个 dog 样本
     python defense/demo_live.py --no-tta             # 跳过 TTA（更快）
     python defense/demo_live.py --list               # 列出前 20 个 dog 样本 id
+    python defense/demo_live.py --slow 2.5 --show    # 录屏模式：逐行慢放 + 跑完弹三连图
 
 现场 30 秒讲法（对着终端输出念）：
     1) clean original          -> dog   （模型正常分类）
-    2) adversarial (attacked)  -> cat   （B 的 PGD 扰动骗过模型 = 攻击得逞）
+    2) adversarial (attacked)  -> cat   （B 的 Boundary Attack 扰动骗过模型 = 攻击得逞）
     3) + JPEG q90              -> dog   （输入变换防御救回）
     4) + median k3             -> cat   （对照：不是所有防御都有效）
     5) + TTA (16 views)        -> dog   （集成视图防御救回）
@@ -20,7 +21,9 @@
 from __future__ import annotations
 
 import argparse
+import os
 import sys
+import time
 from pathlib import Path
 
 import numpy as np
@@ -53,36 +56,42 @@ def show(name: str, proba: np.ndarray, note: str = "") -> str:
     return line + note if note else line
 
 
+def _out(line: str, slow: float):
+    print(line)
+    if slow > 0:
+        time.sleep(slow)
+
+
 def demo_one(clean, adv, y_true: int, y_target: int,
-             use_tta: bool, save_path: str | None):
-    print("=" * 70)
-    print(show("1) clean original", predict_proba(clean[None])[0]))
+             use_tta: bool, save_path: str | None, slow: float = 0.0):
+    _out("=" * 70, slow)
+    _out(show("1) clean original", predict_proba(clean[None])[0]), slow)
 
     p_adv = predict_proba(adv[None])[0]
     adv_label = int(np.argmax(p_adv))
     adv_note = ("   <-- attack succeeds" if adv_label == y_target
                 else "   <-- attack failed to fool")
-    print(show("2) adversarial (attacked)", p_adv, adv_note))
+    _out(show("2) adversarial (attacked)", p_adv, adv_note), slow)
 
     jpeg = jpeg_compress(adv, 90)
     p_jpeg = predict_proba(jpeg[None])[0]
     jpeg_note = ("   <-- defense recovers" if int(np.argmax(p_jpeg)) == y_true
                  else "   <-- still fooled")
-    print(show("3) + JPEG q90", p_jpeg, jpeg_note))
+    _out(show("3) + JPEG q90", p_jpeg, jpeg_note), slow)
 
     med = median_filter(adv, 3)
     p_med = predict_proba(med[None])[0]
     med_note = ("   <-- weaker defense, still fooled"
                 if int(np.argmax(p_med)) != y_true else "   <-- also recovers")
-    print(show("4) + median k3", p_med, med_note))
+    _out(show("4) + median k3", p_med, med_note), slow)
 
     if use_tta:
         views = make_views(adv)
         p_tta = predict_proba(views).mean(axis=0)
         tta_note = ("   <-- ensemble recovers" if int(np.argmax(p_tta)) == y_true
                     else "   <-- still fooled")
-        print(show(f"5) + TTA ({len(views)} views)", p_tta, tta_note))
-    print("=" * 70)
+        _out(show(f"5) + TTA ({len(views)} views)", p_tta, tta_note), slow)
+    _out("=" * 70, slow)
 
     if save_path:
         from PIL import Image
@@ -106,6 +115,10 @@ def main():
     ap.add_argument("--list", action="store_true")
     ap.add_argument("--no-tta", action="store_true")
     ap.add_argument("--save", default=None)
+    ap.add_argument("--slow", type=float, default=0.0,
+                    help="每行输出后暂停 N 秒（录屏时用，如 --slow 2.5）")
+    ap.add_argument("--show", action="store_true",
+                    help="跑完自动用系统看图器打开三连图")
     args = ap.parse_args()
 
     if not (REPO / "weights" / "best.pt").exists():
@@ -141,7 +154,9 @@ def main():
     save = args.save if args.save else str(
         REPO / "defense" / "results" / f"demo_live_{ids[idx]}.png")
     demo_one(clean[idx], adv[idx], int(y_true[idx]), int(y_target[idx]),
-             use_tta=not args.no_tta, save_path=save)
+             use_tta=not args.no_tta, save_path=save, slow=args.slow)
+    if args.show and os.path.exists(save):
+        os.startfile(save)
 
 
 if __name__ == "__main__":
