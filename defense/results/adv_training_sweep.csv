@@ -1,0 +1,7 @@
+﻿run,ckpt,eps,alpha,lr,epochs,clean_acc,bypass,dodge_bypass,diagnosis
+C original eps0.4-1ep,adv_trained_C_original.pt,0.4,0.1,0.001,1,0.4984,0.4983,0.0,"collapse to all-dog; dodge_bypass=0 is artifact"
+eps0.4 5ep,adv_trained_eps0.4_5ep.pt,0.4,0.1,0.001,5,0.4984,0.4983,0.0,"collapse to all-dog"
+eps0.2 5ep,adv_trained_eps0.2_5ep.pt,0.2,0.05,0.001,5,0.5016,0.5017,1.0,"collapse to all-cat"
+eps0.1 5ep,adv_trained_eps0.1_5ep.pt,0.1,0.025,0.001,5,0.5993,0.6545,0.8477,"partial collapse; unusable"
+eps0.1 lr1e-4 5ep (BEST),adv_trained_eps0.1_lr1e-4_5ep.pt,0.1,0.025,0.0001,5,0.6840,0.4917,0.0397,"no collapse (cat61/dog246); best but clean_acc still far below baseline"
+baseline,(weights/best.pt),,,,0,0.9805,1.0,1.0,"A's baseline ResNet-18"

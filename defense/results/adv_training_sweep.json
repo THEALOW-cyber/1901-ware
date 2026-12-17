@@ -1,0 +1,74 @@
+{
+  "note": "C 对抗训练实验结果（B 代跑）。全部用 C 的 defense/_train_adv.py 训练、C 的 defense/_eval_ckpt.py 评估。固定 B 的 301 张对抗样本（非自适应攻击），5 epoch，从 weights/best.pt 初始化，只解冻 fc 层。",
+  "eval_protocol": {
+    "clean_acc": "307 张干净测试集判对比例，baseline=0.9805",
+    "bypass": "301 张对抗样本仍判成攻击目标类 y_target 的比例，baseline=1.0",
+    "dodge_bypass": "151 张狗图 dodging 子集绕过率，主结果，baseline=1.0",
+    "baseline_clean_acc": 0.9805,
+    "baseline_bypass": 1.0
+  },
+  "runs": [
+    {
+      "run": "C 上传的原始 checkpoint（交接称 eps0.4 1ep）",
+      "ckpt": "adv_trained_C_original.pt",
+      "eps": 0.4,
+      "alpha": 0.1,
+      "lr": 1e-3,
+      "epochs": 1,
+      "clean_acc": 0.4984,
+      "bypass": 0.4983,
+      "dodge_bypass": 0.0,
+      "diagnosis": "模型塌缩为全部判狗：307 张干净图 pred_dog=307。dodge_bypass=0 是塌缩假象，非防御成功。"
+    },
+    {
+      "run": "eps0.4 完整 5 epoch",
+      "ckpt": "adv_trained_eps0.4_5ep.pt",
+      "eps": 0.4,
+      "alpha": 0.1,
+      "lr": 1e-3,
+      "epochs": 5,
+      "clean_acc": 0.4984,
+      "bypass": 0.4983,
+      "dodge_bypass": 0.0,
+      "diagnosis": "同样塌缩为全部判狗（pred_dog=307）。clean_acc 未从 0.55 回升，反而掉到 0.50。"
+    },
+    {
+      "run": "eps0.2 对照 5 epoch",
+      "ckpt": "adv_trained_eps0.2_5ep.pt",
+      "eps": 0.2,
+      "alpha": 0.05,
+      "lr": 1e-3,
+      "epochs": 5,
+      "clean_acc": 0.5016,
+      "bypass": 0.5017,
+      "dodge_bypass": 1.0,
+      "diagnosis": "塌缩为全部判猫（pred_cat=307）。dodge_bypass=1.0，对狗图完全无效。"
+    },
+    {
+      "run": "eps0.1 对照 5 epoch",
+      "ckpt": "adv_trained_eps0.1_5ep.pt",
+      "eps": 0.1,
+      "alpha": 0.025,
+      "lr": 1e-3,
+      "epochs": 5,
+      "clean_acc": 0.5993,
+      "bypass": 0.6545,
+      "dodge_bypass": 0.8477,
+      "diagnosis": "部分塌缩，clean_acc=0.60 仍远低于基线 0.98；绕过率 0.65 反而高于 eps0.2/0.4 的塌缩假象。三组均不可用。"
+    },
+    {
+      "run": "eps0.1 + 低学习率验证 5 epoch（最佳）",
+      "ckpt": "adv_trained_eps0.1_lr1e-4_5ep.pt（已复制为 adv_trained.pt）",
+      "eps": 0.1,
+      "alpha": 0.025,
+      "lr": 1e-4,
+      "epochs": 5,
+      "clean_acc": 0.6840,
+      "bypass": 0.4917,
+      "dodge_bypass": 0.0397,
+      "diagnosis": "未塌缩（预测 猫61/狗246，非单一类别），clean_acc 回升到 0.684，dodging 绕过率降到 3.97%。但 clean_acc 仍远低于基线 0.9805，代价过大，仍不可用。loss 平稳下降 11.2->1.75。"
+    }
+  ],
+  "conclusion": "交接参数（lr=1e-3，只微调 fc）在本任务上导致模型塌缩为单一类别，clean_acc 从 0.9805 崩到 0.50~0.60；三组 eps 均不可用，eps0.4/0.2 的低绕过率是塌缩假象。根因是 lr 过大 + 只训练 fc：降到 lr=1e-4 后不再塌缩，clean_acc 回升到 0.684、dodging 绕过率 3.97%，但仍远低于基线，代价过大。结论：在当前单模型+只解冻 fc 的设定下，PGD 对抗训练无法在保持干净准确率的同时挡住这批 B 的攻击；JPEG q90（clean 0.9805 / bypass 4.98%）仍是综合最优防御。最终 adv_trained.pt 存的是 lr=1e-4 最佳版，供 C 参考，但不建议作为交付防御。",
+  "honesty_note": "固定 B 的 301 张对抗样本评估，非自适应攻击；评估完成前不宣称对抗训练有效——实测确实无效。"
+}

@@ -27,7 +27,11 @@ CKPT = REPO / "defense" / "checkpoints" / "adv_trained.pt"
 
 def predict(ckpt, images):
     model = ResNet18(num_classes=2)
-    model.load_state_dict(torch.load(ckpt, map_location="cpu", weights_only=True))
+    state = torch.load(ckpt, map_location="cpu", weights_only=True)
+    # _train_adv.py 存的是 {"epoch": int, "state_dict": ...}，兼容纯 state_dict
+    if isinstance(state, dict) and "state_dict" in state:
+        state = state["state_dict"]
+    model.load_state_dict(state)
     model.eval()
     t = torch.from_numpy(np.asarray(images, np.float32)).permute(0, 3, 1, 2)
     mean = torch.tensor(IMAGENET_MEAN).view(1, 3, 1, 1)
